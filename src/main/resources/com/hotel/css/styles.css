@@ -1,0 +1,93 @@
+.root {
+    -bg-main: #2f3654;
+    -bg-panel: #e7e7ec;
+    -text-color: #ccd2e6;
+    -text-strong: #f3f4f8;
+    -accent: #d9c993;
+    -accent-dark: #b4a574;
+    -border-color: #3c4466;
+
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+    /* Le dégradé de fond */
+    -fx-background-color: linear-gradient(to bottom, #30375a, #2a304b);
+}
+
+/* --- Login Panel --- */
+.login-panel {
+    -fx-alignment: center;
+    /* On rend le fond du panel transparent pour voir le fond du root,
+       ou on réapplique le gradient si nécessaire */
+    -fx-background-color: transparent;
+}
+
+.panel-header {
+    -fx-alignment: center;
+    -fx-text-fill: -text-strong;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* La carte du formulaire */
+.form {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 40;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 10);
+}
+
+.field {
+    -fx-text-fill: -text-color;
+    -fx-padding: 0 0 5 0;
+}
+
+/* Champs de saisie */
+.input {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: -border-color;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 5 10;
+    -fx-spacing: 10;
+    -fx-margin: 0 0 15 0;
+}
+
+.text-field, .password-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #6c7293;
+}
+
+.link {
+    -fx-text-fill: -muted;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+/* Boutons */
+.btn {
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    -fx-font-weight: bold;
+}
+
+.btn-primary {
+    -fx-background-color: -accent;
+    -fx-text-fill: #1f2643;
+}
+.btn-primary:hover {
+    -fx-background-color: -accent-dark;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: -border-color;
+    -fx-text-fill: -text-color;
+}
+.btn-outline:hover {
+    -fx-border-color: -accent;
+    -fx-text-fill: -accent;
+}
