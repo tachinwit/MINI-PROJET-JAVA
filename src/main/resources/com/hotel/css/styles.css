@@ -228,6 +228,16 @@
     -fx-prompt-text-fill: #9ca3af;
 }
 
+.input.slim .choice-box {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-text-fill: #1f2643;
+}
+
+.input.slim .choice-box:hover {
+    -fx-border-color: -accent;
+}
+
 /* --- Table View --- */
 .table-view {
     -fx-background-color: white;
@@ -263,4 +273,38 @@
     -fx-text-fill: #1f2643;
     -fx-border-color: transparent;
     -fx-padding: 8 12;
+}
+
+/* --- Form in cards (compact) --- */
+.form.vertical {
+    -fx-spacing: 12;
+}
+
+.form.compact {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: null;
+}
+
+.form.compact .field {
+    -fx-text-fill: #1f2643;
+    -fx-padding: 0 0 5 0;
+}
+
+/* --- ChoiceBox styling --- */
+.choice-box {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #1f2643;
+}
+
+.choice-box:hover {
+    -fx-border-color: -accent;
+}
+
+.choice-box .label {
+    -fx-text-fill: #1f2643;
 }
