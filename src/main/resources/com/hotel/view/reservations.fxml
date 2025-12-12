@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" styleClass="panel, dashboard-panel" stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.ReservationsController">
+    
+    <HBox alignment="CENTER_LEFT" styleClass="topbar">
+        <children>
+            <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
+                <Label styleClass="topbar-brand" text="Hotel" />
+                <HBox alignment="CENTER_LEFT" maxWidth="360" minWidth="220" spacing="10" styleClass="search, search-wide">
+                    <Label text="🔍" />
+                    <TextField promptText="Search..." HBox.hgrow="ALWAYS" />
+                </HBox>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button styleClass="icon-btn" text="🔔" />
+                <Button styleClass="btn, btn-outline, btn-small" text="Déconnexion" />
+            </HBox>
+        </children>
+    </HBox>
+
+    <VBox spacing="12" styleClass="table-card">
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label styleClass="title" text="Réservations" />
+                <Label styleClass="muted" text="Filtrer par dates et statut" />
+            </VBox>
+            <HBox spacing="8" styleClass="card-actions">
+                <DatePicker fx:id="dateArriveePicker" prefWidth="120" promptText="jj/mm/aaaa" styleClass="input, slim" />
+                <DatePicker fx:id="dateDepartPicker" prefWidth="120" promptText="jj/mm/aaaa" styleClass="input, slim" />
+                <TextField fx:id="rechercheClientField" promptText="Recherche client" styleClass="input, slim" />
+                <Button fx:id="nouvelleReservationButton" onAction="#handleNouvelleReservation" styleClass="btn, btn-primary, btn-small" text="+ Nouvelle réservation" />
+            </HBox>
+        </HBox>
+        <TableView fx:id="reservationsTable" prefHeight="400" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
+                <TableColumn fx:id="clientColumn" prefWidth="150" text="Client" />
+                <TableColumn fx:id="chambreColumn" prefWidth="120" text="Chambre" />
+                <TableColumn fx:id="arriveeColumn" prefWidth="80" text="Arrivée" />
+                <TableColumn fx:id="departColumn" prefWidth="80" text="Départ" />
+                <TableColumn fx:id="statutColumn" prefWidth="120" text="Statut" />
+                <TableColumn fx:id="actionsColumn" prefWidth="180" text="Actions" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
