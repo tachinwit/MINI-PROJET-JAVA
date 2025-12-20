@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
@@ -15,7 +17,15 @@
         <children>
             <VBox alignment="CENTER" spacing="10" styleClass="panel-header">
                 <children>
-                    <Label alignment="CENTER" minHeight="62" minWidth="62" style="-fx-font-size: 28px; -fx-background-color: #d5d7e0; -fx-text-fill: #2a304b; -fx-background-radius: 16px; -fx-border-radius: 16px;" styleClass="panel-logo" text="A" />
+                    <Label alignment="CENTER" minHeight="42" minWidth="42">
+                        <graphic>
+                            <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../../../images/logo.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Label>
                     <Label styleClass="panel-header" text="Login" />
                 </children>
             </VBox>

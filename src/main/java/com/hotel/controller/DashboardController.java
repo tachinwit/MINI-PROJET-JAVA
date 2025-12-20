@@ -1,97 +1,59 @@
 package com.hotel.controller;
 
-import com.hotel.App;
-import com.hotel.model.Room;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.chart.AreaChart;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.XYChart;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.ScrollPane;
-
 import java.io.IOException;
+import java.net.URL;
 
 public class DashboardController {
 
-    @FXML private StackPane contentArea;
-
-    // Vues (Nodes)
-    @FXML private ScrollPane viewDashboard;
-    @FXML private VBox viewRooms;
-    @FXML private VBox viewClients;
-    @FXML private VBox viewReservations;
-
-    // Widgets Dashboard
-    @FXML private Label lblTotalRooms;
-    @FXML private Label lblRevenue;
-    @FXML private AreaChart<String, Number> revenueChart;
-    @FXML private BarChart<String, Number> occupancyChart;
+    @FXML
+    private StackPane contentArea;
 
     @FXML
     public void initialize() {
-        // 1. Charger les stats mockées (Logique Backend point 4)
-        loadStatistics();
-
-        // 2. Afficher Dashboard par défaut
-        showView(viewDashboard);
+        // Charger la vue d'accueil par défaut (si vous en avez une, sinon Chambres)
+        // showRooms();
     }
 
-    private void loadStatistics() {
-        lblTotalRooms.setText("120");
-        lblRevenue.setText("$ 50,230");
-
-        // Mock Graph Data
-        XYChart.Series<String, Number> seriesRev = new XYChart.Series<>();
-        seriesRev.setName("Revenus");
-        seriesRev.getData().add(new XYChart.Data<>("Jan", 4000));
-        seriesRev.getData().add(new XYChart.Data<>("Feb", 5500));
-        seriesRev.getData().add(new XYChart.Data<>("Mar", 4800));
-        revenueChart.getData().add(seriesRev);
-
-        XYChart.Series<String, Number> seriesOcc = new XYChart.Series<>();
-        seriesOcc.setName("Occupation");
-        seriesOcc.getData().add(new XYChart.Data<>("Lun", 60));
-        seriesOcc.getData().add(new XYChart.Data<>("Mar", 75));
-        seriesOcc.getData().add(new XYChart.Data<>("Mer", 80));
-        occupancyChart.getData().add(seriesOcc);
+    private void loadView(String fxmlPath) {
+        try {
+            URL url = getClass().getResource(fxmlPath);
+            if (url == null) {
+                System.err.println("ERREUR: Fichier FXML introuvable -> " + fxmlPath);
+                return;
+            }
+            Parent view = FXMLLoader.load(url);
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(view);
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.err.println("Erreur lors du chargement de la vue : " + e.getMessage());
+        }
     }
 
-    // --- Navigation (Gestionnaire de vues) ---
+    // --- Méthodes de Navigation (à lier dans dashboard.fxml) ---
 
-    private void showView(Node viewToShow) {
-        // Cache tout
-        viewDashboard.setVisible(false);
-        viewRooms.setVisible(false);
-        viewClients.setVisible(false);
-        viewReservations.setVisible(false);
-
-        // Affiche la cible
-        viewToShow.setVisible(true);
+    @FXML public void showDashboard() {
+        // Si vous créez un fichier home.fxml, chargez-le ici.
+        // Pour l'instant, on peut recharger le dashboard ou afficher un texte
+        System.out.println("Afficher Dashboard Home");
     }
 
-    @FXML void showDashboard() { showView(viewDashboard); }
-    @FXML void showRooms() { showView(viewRooms); loadRoomsData(); }
-    @FXML void showClients() { showView(viewClients); }
-    @FXML void showReservations() { showView(viewReservations); }
-    @FXML void showPayments() { /* TODO */ }
+    @FXML public void showRooms() { loadView("/com/hotel/view/chambres.fxml"); }
+    @FXML public void showClients() { loadView("/com/hotel/view/clients.fxml"); }
+    @FXML public void showReservations() { loadView("/com/hotel/view/reservations.fxml"); }
+    @FXML public void showPayments() { loadView("/com/hotel/view/paiements.fxml"); }
+    @FXML public void showParametres() { loadView("/com/hotel/view/parametres.fxml"); }
 
     @FXML
-    void handleLogout() throws IOException {
-        App.setRoot("login");
-    }
-
-    // --- Mock Logique pour les chambres (Point 3) ---
-    private void loadRoomsData() {
-
-    }
-
-    public void handleLogin(ActionEvent actionEvent) {
+    public void handleLogout() {
+        try {
+            com.hotel.App.setRoot("view/login"); // Assurez-vous que le chemin est correct dans App.java
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

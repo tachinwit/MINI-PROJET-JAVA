@@ -17,7 +17,6 @@ public class Room {
         this.status = new SimpleStringProperty(status);
     }
 
-    // Getters JavaFX Properties (pour TableView)
     public IntegerProperty idProperty() { return id; }
     public StringProperty numberProperty() { return number; }
     public StringProperty typeProperty() { return type; }

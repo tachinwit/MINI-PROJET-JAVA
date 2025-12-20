@@ -1,36 +1,42 @@
+/* =================================================================
+   1. VARIABLES DE THÈME (ROOT)
+   ================================================================= */
 .root {
-    -bg-main: #2f3654;
-    -bg-panel: #e7e7ec;
-    -text-color: #ccd2e6;
-    -text-strong: #f3f4f8;
-    -accent: #d9c993;
-    -accent-dark: #b4a574;
-    -border-color: #3c4466;
+    /* Couleurs principales basées sur votre thème Premium */
+    -bg-main: rgba(26, 36, 58, 0.92);        /* Bleu nuit (Topbar & Login background) */
+    -bg-panel: #e7e7ec;       /* Gris clair (Fond des pages Dashboard) */
+    -text-color: #ccd2e6;     /* Texte secondaire clair */
+    -text-strong: #f3f4f8;    /* Texte blanc pur */
+    -accent: #d9c993;         /* Doré (Boutons primaires & Logo) */
+    -accent-dark: #b4a574;    /* Doré foncé (Hover) */
+    -border-color: rgba(26, 36, 58, 0.92);   /* Bordures discrètes */
+
+    /* Couleurs de statut */
+    -status-success: #2ed573;
+    -status-danger: #ff4757;
+    -status-warning: #ffa502;
 
     -fx-font-family: 'Segoe UI', sans-serif;
     -fx-font-size: 14px;
-    /* Le dégradé de fond */
-    -fx-background-color: linear-gradient(to bottom, #30375a, #2a304b);
 }
 
-/* --- Login Panel --- */
+/* =================================================================
+   2. AUTHENTIFICATION (LOGIN)
+   ================================================================= */
 .login-panel {
     -fx-alignment: center;
-    /* On rend le fond du panel transparent pour voir le fond du root,
-       ou on réapplique le gradient si nécessaire */
-    -fx-background-color: transparent;
+    -fx-background-color: linear-gradient(to bottom, rgba(26, 36, 58, 0.92), rgba(26, 36, 58, 0.92));
 }
 
 .panel-header {
     -fx-alignment: center;
     -fx-text-fill: -text-strong;
-    -fx-font-size: 20px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
-/* La carte du formulaire */
 .form {
-    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-background-color: rgba(255, 255, 255, 0.05);
     -fx-border-color: rgba(255, 255, 255, 0.1);
     -fx-border-radius: 16;
     -fx-background-radius: 16;
@@ -38,77 +44,50 @@
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 10);
 }
 
-.field {
-    -fx-text-fill: -text-color;
-    -fx-padding: 0 0 5 0;
+/* =================================================================
+   3. STRUCTURE DASHBOARD & SIDEBAR
+   ================================================================= */
+.dashboard-panel {
+    -fx-background-color: -bg-panel;
 }
 
-/* Champs de saisie */
-.input {
-    -fx-background-color: rgba(255, 255, 255, 0.05);
-    -fx-border-color: -border-color;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 5 10;
-    -fx-spacing: 10;
-    -fx-margin: 0 0 15 0;
+.sidebar {
+    -fx-background-color: rgba(26, 36, 58, 0.92);
+    -fx-padding: 0;
+    -fx-border-color: rgba(26, 36, 58, 0.92);
+    -fx-border-width: 0 1 0 0;
 }
 
-.text-field, .password-field {
-    -fx-background-color: transparent;
+.brand-text {
     -fx-text-fill: white;
-    -fx-prompt-text-fill: #6c7293;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
 }
 
-.link {
-    -fx-text-fill: -muted;
-    -fx-border-color: transparent;
-    -fx-underline: false;
-}
-
-/* Boutons */
-.btn {
-    -fx-cursor: hand;
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 20;
+    -fx-font-size: 14px;
     -fx-background-radius: 8;
-    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: white;
+}
+
+.nav-btn.active {
+    -fx-background-color: rgba(26, 36, 58, 0.97);
+    -fx-text-fill: white;
     -fx-font-weight: bold;
 }
 
-.btn-primary {
-    -fx-background-color: -accent;
-    -fx-text-fill: #1f2643;
-}
-.btn-primary:hover {
-    -fx-background-color: -accent-dark;
-}
-
-.btn-outline {
-    -fx-background-color: transparent;
-    -fx-border-color: -border-color;
-    -fx-text-fill: -text-color;
-}
-.btn-outline:hover {
-    -fx-border-color: -accent;
-    -fx-text-fill: -accent;
-}
-
-.btn-small {
-    -fx-padding: 6 12;
-    -fx-font-size: 12px;
-}
-
-/* --- Dashboard Panel --- */
-.panel {
-    -fx-background-color: -bg-panel;
-    -fx-padding: 24;
-}
-
-.dashboard-panel {
-    -fx-background-color: -bg-panel;
-    -fx-padding: 0;
-}
-
-/* --- Topbar --- */
+/* =================================================================
+   4. TOPBAR & RECHERCHE
+   ================================================================= */
 .topbar {
     -fx-background-color: -bg-main;
     -fx-padding: 16 24;
@@ -124,14 +103,7 @@
 .search {
     -fx-background-color: rgba(255, 255, 255, 0.1);
     -fx-background-radius: 8;
-    -fx-border-radius: 8;
     -fx-padding: 8 12;
-    -fx-alignment: center-left;
-}
-
-.search-wide {
-    -fx-min-width: 220;
-    -fx-max-width: 360;
 }
 
 .search .text-field {
@@ -140,33 +112,14 @@
     -fx-prompt-text-fill: #6c7293;
 }
 
-.icon-btn {
-    -fx-background-color: transparent;
-    -fx-text-fill: -text-color;
-    -fx-padding: 8;
-    -fx-cursor: hand;
-}
-
-.icon-btn:hover {
-    -fx-text-fill: -accent;
-}
-
-/* --- Cards --- */
+/* =================================================================
+   5. COMPOSANTS CRUD (CARTES, TABLES, INPUTS)
+   ================================================================= */
 .table-card {
     -fx-background-color: white;
     -fx-background-radius: 12;
     -fx-padding: 20;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);
-}
-
-.table-card.inner {
-    -fx-padding: 16;
-    -fx-background-radius: 8;
-}
-
-.card-header {
-    -fx-padding: 0 0 16 0;
-    -fx-alignment: center-left;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
 }
 
 .title {
@@ -175,70 +128,7 @@
     -fx-font-weight: bold;
 }
 
-.muted {
-    -fx-text-fill: #6c7293;
-    -fx-font-size: 12px;
-}
-
-/* --- Tabs --- */
-.tabs {
-    -fx-padding: 0 0 16 0;
-    -fx-spacing: 8;
-}
-
-.tab {
-    -fx-background-color: #f5f5f5;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-    -fx-padding: 10 20;
-    -fx-text-fill: #6c7293;
-    -fx-font-weight: 500;
-    -fx-cursor: hand;
-    -fx-border-color: transparent;
-}
-
-.tab.active {
-    -fx-background-color: -accent;
-    -fx-text-fill: #1f2643;
-    -fx-font-weight: bold;
-}
-
-.tab:hover {
-    -fx-background-color: #e8e8e8;
-}
-
-.tab.active:hover {
-    -fx-background-color: -accent-dark;
-}
-
-/* --- Input fields --- */
-.input.slim {
-    -fx-padding: 8 12;
-    -fx-background-color: #f5f5f5;
-    -fx-border-color: #e0e0e0;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-text-fill: #1f2643;
-}
-
-.input.slim .text-field,
-.input.slim .password-field {
-    -fx-background-color: transparent;
-    -fx-text-fill: #1f2643;
-    -fx-prompt-text-fill: #9ca3af;
-}
-
-.input.slim .choice-box {
-    -fx-background-color: #f5f5f5;
-    -fx-border-color: #e0e0e0;
-    -fx-text-fill: #1f2643;
-}
-
-.input.slim .choice-box:hover {
-    -fx-border-color: -accent;
-}
-
-/* --- Table View --- */
+/* Tableaux modernes */
 .table-view {
     -fx-background-color: white;
     -fx-border-color: #e0e0e0;
@@ -250,61 +140,65 @@
     -fx-background-color: #f5f5f5;
 }
 
-.table-view .column-header {
-    -fx-background-color: #f5f5f5;
-    -fx-text-fill: #1f2643;
-    -fx-font-weight: bold;
-    -fx-border-color: #e0e0e0;
-}
-
-.table-view .table-row-cell {
-    -fx-background-color: white;
-}
-
-.table-view .table-row-cell:odd {
-    -fx-background-color: #fafafa;
-}
-
 .table-view .table-row-cell:selected {
     -fx-background-color: -accent;
+    -fx-text-fill: #1f2643;
 }
 
-.table-view .table-cell {
-    -fx-text-fill: #1f2643;
-    -fx-border-color: transparent;
+/* Inputs élégants (utilisés dans les formulaires de création) */
+.input.slim {
     -fx-padding: 8 12;
-}
-
-/* --- Form in cards (compact) --- */
-.form.vertical {
-    -fx-spacing: 12;
-}
-
-.form.compact {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
-    -fx-effect: null;
-}
-
-.form.compact .field {
-    -fx-text-fill: #1f2643;
-    -fx-padding: 0 0 5 0;
-}
-
-/* --- ChoiceBox styling --- */
-.choice-box {
     -fx-background-color: #f5f5f5;
     -fx-border-color: #e0e0e0;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
+}
+
+.input.slim .text-field {
+    -fx-background-color: transparent;
     -fx-text-fill: #1f2643;
 }
 
-.choice-box:hover {
-    -fx-border-color: -accent;
+/* =================================================================
+   6. BOUTONS
+   ================================================================= */
+.btn {
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    -fx-font-weight: bold;
 }
 
-.choice-box .label {
+.btn-primary {
+    -fx-background-color: -accent;
     -fx-text-fill: #1f2643;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -accent-dark;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: -border-color;
+    -fx-text-fill: -text-color;
+}
+
+.logout-btn {
+    -fx-text-fill: #ff4757;
+}
+
+/* --- Onglets (Tabs pour Paramètres) --- */
+.tab {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 10 20;
+    -fx-text-fill: #6c7293;
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+}
+
+.tab.active {
+    -fx-background-color: -accent;
+    -fx-text-fill: #1f2643;
+    -fx-font-weight: bold;
 }

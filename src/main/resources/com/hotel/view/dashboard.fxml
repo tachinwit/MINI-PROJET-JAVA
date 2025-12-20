@@ -1,397 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
-<?import javafx.collections.FXCollections?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.AreaChart?>
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.ProgressIndicator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<BorderPane fx:id="mainContainer"
-            prefHeight="800.0"
-            prefWidth="1200.0"
+<BorderPane fx:id="mainContainer" prefHeight="800.0" prefWidth="1200.0"
+            styleClass="dashboard-panel"
             stylesheets="@../css/styles.css"
             xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.hotel.controller.DashboardController">
+
+    <left>
+        <VBox prefWidth="260.0" styleClass="sidebar">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <padding><Insets bottom="40" left="25" right="20" top="40" /></padding>
+                    <Label alignment="CENTER" minHeight="42" minWidth="42">
+                        <graphic>
+                            <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../../../images/logo.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Label>
+                    <Label styleClass="brand-text" text="Hotel Admin" />
+                </HBox>
+
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                    <padding><Insets left="15" right="15" /></padding>
+
+                    <Button maxWidth="Infinity" styleClass="nav-btn, active" text="📊   Dashboard" />
+                    <Button maxWidth="Infinity" styleClass="nav-btn" text="🛏   Chambres" />
+                    <Button maxWidth="Infinity" styleClass="nav-btn" text="👥   Clients" />
+                    <Button maxWidth="Infinity" styleClass="nav-btn" text="📅   Réservations" />
+                    <Button maxWidth="Infinity" styleClass="nav-btn" text="💳   Paiements" />
+                    <Button maxWidth="Infinity" styleClass="nav-btn" text="⚙   Paramètres" />
+                </VBox>
+
+                <VBox spacing="10.0">
+                    <padding><Insets bottom="30" left="15" right="15" /></padding>
+                    <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-btn"
+                            style="-fx-text-fill: #ff4757;" text="🚪   Déconnexion" />
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
     <center>
-        <StackPane fx:id="screenStack" BorderPane.alignment="CENTER">
-
-            <VBox fx:id="loginScreen" alignment="CENTER" spacing="24" styleClass="login-panel">
+        <VBox>
+            <HBox alignment="CENTER_LEFT" styleClass="topbar">
                 <children>
-                    <VBox alignment="CENTER" spacing="10" styleClass="panel-header">
-                        <children>
-                            <Label alignment="CENTER" minHeight="62" minWidth="62" style="-fx-font-size: 28px; -fx-background-color: #d5d7e0; -fx-text-fill: #2a304b; -fx-background-radius: 16px; -fx-border-radius: 16px;" styleClass="panel-logo" text="A" />
-                            <Label styleClass="panel-header" text="Login" />
-                        </children>
-                    </VBox>
-                    <VBox maxWidth="460" minWidth="460" styleClass="form">
-                        <children>
-                            <Label styleClass="field" text="Email" />
-                            <HBox alignment="CENTER_LEFT" styleClass="input">
-                                <children>
-                                    <Label style="-fx-font-size: 16px;" text="✉" />
-                                    <TextField promptText="email@example.com" HBox.hgrow="ALWAYS" />
-                                </children>
-                            </HBox>
-                            <Label styleClass="field" text="Password" />
-                            <HBox alignment="CENTER_LEFT" styleClass="input">
-                                <children>
-                                    <Label style="-fx-font-size: 16px;" text="🔒" />
-                                    <PasswordField promptText="********" HBox.hgrow="ALWAYS" />
-                                </children>
-                            </HBox>
-                            <HBox alignment="CENTER_RIGHT" style="-fx-padding: 0 0 8px 0;">
-                                <children>
-                                    <Hyperlink styleClass="link" text="Mot de passe oublié ?" />
-                                </children>
-                            </HBox>
-                            <HBox spacing="12">
-                                <children>
-                                    <Button onAction="#handleLogin" styleClass="btn, btn-primary" text="Login" HBox.hgrow="ALWAYS" />
-                                    <Button onAction="#handleShowDashboard" styleClass="btn, btn-outline" text="Register" HBox.hgrow="ALWAYS" />
-                                </children>
-                            </HBox>
-                        </children>
-                    </VBox>
-                </children>
-            </VBox>
+                    <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
+                        <Label styleClass="topbar-brand" text="Vue d'ensemble" />
 
-            <BorderPane fx:id="dashboardScreen" managed="false" styleClass="screen" visible="false">
+                        <Region prefWidth="20" />
 
-                <left>
-                    <VBox fx:id="sidebar" prefWidth="260" styleClass="sidebar">
-                        <children>
-                            <Label alignment="CENTER" styleClass="brand" text="A" />
-                            <VBox fx:id="nav" spacing="6" VBox.vgrow="ALWAYS">
-                                <children>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item, active" text="Dashboard" userData="dashboard">
-                                        <graphic><Label text="📊" /></graphic>
-                                    </Button>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item" text="Gestion Chambres" userData="rooms">
-                                        <graphic><Label text="🛏️" /></graphic>
-                                    </Button>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item" text="Gestion Clients" userData="clients">
-                                        <graphic><Label text="👥" /></graphic>
-                                    </Button>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item" text="Réservations" userData="reservations">
-                                        <graphic><Label text="📅" /></graphic>
-                                    </Button>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item" text="Paiements" userData="payments">
-                                        <graphic><Label text="💰" /></graphic>
-                                    </Button>
-                                    <Button onAction="#handleViewChange" styleClass="nav-item" text="Paramètres" userData="settings">
-                                        <graphic><Label text="⚙️" /></graphic>
-                                    </Button>
-                                </children>
-                            </VBox>
-                            <Region minHeight="16" VBox.vgrow="ALWAYS" />
-                            <VBox spacing="6" styleClass="nav-bottom">
-                                <children>
-                                    <Button onAction="#handleLogout" styleClass="nav-item" text="Déconnexion">
-                                        <graphic><Label text="🚪" /></graphic>
-                                    </Button>
-                                </children>
-                            </VBox>
-                        </children>
-                    </VBox>
-                </left>
-
-                <center>
-                    <VBox spacing="24" styleClass="panel, dashboard-panel">
-                        <HBox alignment="CENTER_LEFT" styleClass="topbar">
-                            <children>
-                                <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
-                                    <Label styleClass="topbar-brand" text="A Hotel" />
-                                    <HBox alignment="CENTER_LEFT" maxWidth="360" minWidth="220" spacing="10" styleClass="search, search-wide">
-                                        <Label text="🔍" />
-                                        <TextField promptText="Search..." HBox.hgrow="ALWAYS" />
-                                    </HBox>
-                                </HBox>
-                                <HBox alignment="CENTER_RIGHT" spacing="12">
-                                    <Button styleClass="icon-btn" text="🔔" />
-                                    <Label alignment="CENTER" minHeight="34" minWidth="34" styleClass="avatar, small" text="HM" />
-                                    <Button onAction="#handleLogout" styleClass="btn, btn-outline, btn-small" text="Déconnexion" />
-                                </HBox>
-                            </children>
+                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search, search-wide">
+                            <Label text="🔍" style="-fx-text-fill: #6c7293;" />
+                            <TextField promptText="Rechercher..." HBox.hgrow="ALWAYS" />
                         </HBox>
+                    </HBox>
 
-                        <StackPane fx:id="viewsContainer" VBox.vgrow="ALWAYS">
-
-                            <VBox fx:id="dashboardView" spacing="16" styleClass="view, active">
-                                <GridPane hgap="16" vgap="16">
-                                    <columnConstraints>
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                    </columnConstraints>
-
-                                    <VBox styleClass="stat-card" GridPane.columnIndex="0">
-                                        <Label styleClass="title" text="Total Rooms" />
-                                        <Label styleClass="muted" text="Nombre total" />
-                                        <Label styleClass="stat-value" text="120" />
-                                    </VBox>
-                                    <VBox styleClass="stat-card" GridPane.columnIndex="1">
-                                        <Label styleClass="title" text="Occupied Rooms" />
-                                        <Label styleClass="muted" text="Dont occupées" />
-                                        <Label styleClass="stat-value" text="92" />
-                                    </VBox>
-                                    <VBox alignment="CENTER" styleClass="stat-card" GridPane.columnIndex="2">
-                                        <Label styleClass="title" text="Taux Occupation" />
-                                        <StackPane>
-                                            <ProgressIndicator minHeight="60" minWidth="60" progress="0.75" />
-                                            <Label style="-fx-font-weight:bold" text="75%" />
-                                        </StackPane>
-                                    </VBox>
-                                    <VBox alignment="CENTER_LEFT" styleClass="stat-card" GridPane.columnIndex="3">
-                                        <Label styleClass="title" text="Total Revenue" />
-                                        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1f2643;" styleClass="revenue" text="\$ 50,230" />
-                                    </VBox>
-                                </GridPane>
-
-                                <HBox spacing="16">
-                                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
-                                        <HBox alignment="CENTER_LEFT" styleClass="card-header">
-                                            <Label styleClass="title" text="Revenus mensuels" HBox.hgrow="ALWAYS" />
-                                        </HBox>
-                                        <AreaChart fx:id="revenueChart" minHeight="220">
-                                            <xAxis><CategoryAxis label="Mois" /></xAxis>
-                                            <yAxis><NumberAxis label="Revenu" /></yAxis>
-                                        </AreaChart>
-                                    </VBox>
-                                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
-                                        <HBox alignment="CENTER_LEFT" styleClass="card-header">
-                                            <Label styleClass="title" text="Taux d'occupation (semaine)" HBox.hgrow="ALWAYS" />
-                                        </HBox>
-                                        <BarChart fx:id="occupancyChart" minHeight="220">
-                                            <xAxis><CategoryAxis label="Jour" /></xAxis>
-                                            <yAxis><NumberAxis label="%" /></yAxis>
-                                        </BarChart>
-                                    </VBox>
-                                </HBox>
-
-                                <VBox spacing="12" styleClass="table-card">
-                                    <HBox alignment="CENTER_LEFT" styleClass="card-header">
-                                        <Label styleClass="title" text="Reservation Management" HBox.hgrow="ALWAYS" />
-                                        <Label styleClass="muted" text="Dernières réservations" />
-                                    </HBox>
-                                    <TableView prefHeight="200" styleClass="table-view">
-                                        <columns>
-                                            <TableColumn prefWidth="50" text="ID" />
-                                            <TableColumn prefWidth="150" text="Client" />
-                                            <TableColumn prefWidth="100" text="Chambre" />
-                                            <TableColumn prefWidth="80" text="Arrivée" />
-                                            <TableColumn prefWidth="80" text="Départ" />
-                                            <TableColumn prefWidth="100" text="Statut" />
-                                            <TableColumn prefWidth="150" text="Actions" />
-                                        </columns>
-                                    </TableView>
-                                </VBox>
+                    <HBox alignment="CENTER_RIGHT" spacing="15">
+                        <Button styleClass="icon-btn" text="🔔" />
+                        <HBox alignment="CENTER" spacing="10">
+                            <VBox alignment="CENTER_RIGHT">
+                                <Label text="Admin" style="-fx-text-fill: #f3f4f8; -fx-font-weight: bold;" />
+                                <Label text="Connecté" style="-fx-text-fill: #6c7293; -fx-font-size: 10px;" />
                             </VBox>
+                            <Circle fill="#d9c993" radius="18.0" stroke="WHITE" strokeType="INSIDE" />
+                        </HBox>
+                    </HBox>
+                </children>
+            </HBox>
 
-                            <VBox fx:id="roomsView" managed="false" spacing="16" styleClass="view" visible="false">
-                                <VBox spacing="12" styleClass="table-card">
-                                    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                        <VBox HBox.hgrow="ALWAYS">
-                                            <Label styleClass="title" text="Gestion des Chambres" />
-                                            <Label styleClass="muted" text="CRUD simplifié" />
-                                        </VBox>
-                                        <HBox spacing="8" styleClass="card-actions">
-                                            <TextField promptText="Recherche" styleClass="input, slim" />
-                                            <ChoiceBox prefWidth="120" styleClass="input, slim">
-                                                <items>
-                                                    <FXCollections fx:factory="observableArrayList">
-                                                        <String fx:value="Filtrer" />
-                                                        <String fx:value="Disponible" />
-                                                        <String fx:value="Occupée" />
-                                                        <String fx:value="Maintenance" />
-                                                    </FXCollections>
-                                                </items>
-                                            </ChoiceBox>
-                                            <Button onAction="#handleOpenRoomModal" styleClass="btn, btn-primary, btn-small" text="+ Ajouter Chambre" />
-                                        </HBox>
-                                    </HBox>
-                                    <TableView fx:id="roomsTable" prefHeight="400" styleClass="table-view">
-                                        <columns>
-                                            <TableColumn prefWidth="50" text="ID" />
-                                            <TableColumn prefWidth="100" text="Numéro" />
-                                            <TableColumn prefWidth="100" text="Type" />
-                                            <TableColumn prefWidth="80" text="Prix/Nuit" />
-                                            <TableColumn prefWidth="100" text="Statut" />
-                                            <TableColumn prefWidth="100" text="Actions" />
-                                        </columns>
-                                    </TableView>
-                                </VBox>
-                            </VBox>
+            <StackPane fx:id="contentArea" styleClass="panel" VBox.vgrow="ALWAYS">
+                <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
 
-                            <VBox fx:id="clientsView" managed="false" spacing="16" styleClass="view" visible="false">
-                                <VBox spacing="12" styleClass="table-card">
-                                    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                        <VBox HBox.hgrow="ALWAYS">
-                                            <Label styleClass="title" text="Gestion des Clients" />
-                                            <Label styleClass="muted" text="Recherche par nom ou email" />
-                                        </VBox>
-                                        <HBox spacing="8" styleClass="card-actions">
-                                            <TextField promptText="Nom, Email" styleClass="input, slim" />
-                                            <Button onAction="#handleOpenClientModal" styleClass="btn, btn-primary, btn-small" text="+ Ajouter Client" />
-                                        </HBox>
-                                    </HBox>
-                                    <TableView fx:id="clientsTable" prefHeight="400" styleClass="table-view">
-                                        <columns>
-                                            <TableColumn prefWidth="50" text="ID" />
-                                            <TableColumn prefWidth="150" text="Nom complet" />
-                                            <TableColumn prefWidth="150" text="Email" />
-                                            <TableColumn prefWidth="150" text="Téléphone" />
-                                            <TableColumn prefWidth="80" text="Historique" />
-                                            <TableColumn prefWidth="100" text="Actions" />
-                                        </columns>
-                                    </TableView>
-                                </VBox>
-                            </VBox>
-
-                            <VBox fx:id="reservationsView" managed="false" spacing="16" styleClass="view" visible="false">
-                                <VBox spacing="12" styleClass="table-card">
-                                    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                        <VBox HBox.hgrow="ALWAYS">
-                                            <Label styleClass="title" text="Réservations" />
-                                            <Label styleClass="muted" text="Filtrer par dates et statut" />
-                                        </VBox>
-                                        <HBox spacing="8" styleClass="card-actions">
-                                            <DatePicker prefWidth="120" styleClass="input, slim" />
-                                            <DatePicker prefWidth="120" styleClass="input, slim" />
-                                            <TextField promptText="Recherche client" styleClass="input, slim" />
-                                            <Button onAction="#handleOpenReservationModal" styleClass="btn, btn-primary, btn-small" text="+ Nouvelle réservation" />
-                                        </HBox>
-                                    </HBox>
-                                    <TableView fx:id="reservationsTable" prefHeight="400" styleClass="table-view">
-                                        <columns>
-                                            <TableColumn prefWidth="50" text="ID" />
-                                            <TableColumn prefWidth="150" text="Client" />
-                                            <TableColumn prefWidth="100" text="Chambre" />
-                                            <TableColumn prefWidth="80" text="Arrivée" />
-                                            <TableColumn prefWidth="80" text="Départ" />
-                                            <TableColumn prefWidth="100" text="Statut" />
-                                            <TableColumn prefWidth="150" text="Actions" />
-                                        </columns>
-                                    </TableView>
-                                </VBox>
-                            </VBox>
-
-                            <VBox fx:id="paymentsView" managed="false" spacing="16" styleClass="view" visible="false">
-                                <HBox spacing="16">
-                                    <VBox spacing="12" styleClass="table-card" HBox.hgrow="ALWAYS">
-                                        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                            <Label styleClass="title" text="Historique Paiements" HBox.hgrow="ALWAYS" />
-                                            <Label styleClass="muted" text="Liste" />
-                                        </HBox>
-                                        <TableView fx:id="paymentsTable" prefHeight="200" styleClass="table-view">
-                                            <columns>
-                                                <TableColumn prefWidth="50" text="ID" />
-                                                <TableColumn prefWidth="150" text="Client" />
-                                                <TableColumn prefWidth="80" text="Montant" />
-                                                <TableColumn prefWidth="80" text="Méthode" />
-                                                <TableColumn prefWidth="80" text="Date" />
-                                            </columns>
-                                        </TableView>
-                                    </VBox>
-                                    <VBox spacing="12" styleClass="table-card" HBox.hgrow="ALWAYS">
-                                        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                            <Label styleClass="title" text="Nouveau Paiement" HBox.hgrow="ALWAYS" />
-                                            <Label styleClass="muted" text="Formulaire" />
-                                        </HBox>
-                                        <VBox spacing="12" styleClass="form, vertical, compact">
-                                            <Label styleClass="field" text="Montant dû" />
-                                            <TextField styleClass="input, slim" text="540" />
-                                            <Label styleClass="field" text="Méthode" />
-                                            <ChoiceBox prefWidth="200" styleClass="input, slim">
-                                                <items>
-                                                    <FXCollections fx:factory="observableArrayList">
-                                                        <String fx:value="Carte" />
-                                                        <String fx:value="Espèce" />
-                                                        <String fx:value="Virement" />
-                                                    </FXCollections>
-                                                </items>
-                                            </ChoiceBox>
-                                            <HBox spacing="12" style="-fx-padding: 8px 0 0 0;">
-                                                <Button styleClass="btn, btn-primary" text="Enregistrer paiement" HBox.hgrow="ALWAYS" />
-                                                <Button styleClass="btn, btn-outline" text="Générer facture" HBox.hgrow="ALWAYS" />
-                                            </HBox>
-                                        </VBox>
-                                    </VBox>
-                                </HBox>
-                            </VBox>
-
-                            <VBox fx:id="settingsView" managed="false" spacing="16" styleClass="view" visible="false">
-                                <VBox spacing="12" styleClass="table-card">
-                                    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-                                        <Label styleClass="title" text="Paramètres / Admin" HBox.hgrow="ALWAYS" />
-                                        <Label styleClass="muted" text="Profils, employés, configuration" />
-                                    </HBox>
-                                    <HBox spacing="8" styleClass="tabs">
-                                        <Button styleClass="tab, active" text="Profil" />
-                                        <Button styleClass="tab" text="Employés" />
-                                        <Button styleClass="tab" text="Config" />
-                                    </HBox>
-                                    <GridPane hgap="12" vgap="12">
-                                        <columnConstraints>
-                                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                        </columnConstraints>
-
-                                        <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="0">
-                                            <Label styleClass="title" text="Profil" />
-                                            <Label styleClass="field" text="Nouveau mot de passe" />
-                                            <PasswordField promptText="******" styleClass="input, slim" />
-                                            <Button styleClass="btn, btn-primary, btn-small" text="Mettre à jour" />
-                                        </VBox>
-
-                                        <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="1">
-                                            <Label styleClass="title" text="Employés" />
-                                            <TableView prefHeight="150" styleClass="table-view">
-                                                <columns>
-                                                    <TableColumn prefWidth="150" text="Email" />
-                                                    <TableColumn prefWidth="80" text="Rôle" />
-                                                    <TableColumn prefWidth="80" text="Actions" />
-                                                </columns>
-                                            </TableView>
-                                        </VBox>
-
-                                        <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="2">
-                                            <Label styleClass="title" text="Config" />
-                                            <Label styleClass="field" text="Taxes" />
-                                            <TextField styleClass="input, slim" text="10" />
-                                            <Label styleClass="field" text="Nom hôtel" />
-                                            <TextField styleClass="input, slim" text="Hotel Nova" />
-                                        </VBox>
-                                    </GridPane>
-                                </VBox>
-                            </VBox>
-
-                        </StackPane>
-                    </VBox>
-                </center>
-            </BorderPane>
-
-        </StackPane>
+                <VBox alignment="CENTER" spacing="15">
+                    <Label text="Bienvenue dans votre gestionnaire d'hôtel"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1f2643;" />
+                    <Label text="Sélectionnez une section dans le menu pour commencer la gestion."
+                           style="-fx-text-fill: #6c7293;" />
+                </VBox>
+            </StackPane>
+        </VBox>
     </center>
 </BorderPane>
