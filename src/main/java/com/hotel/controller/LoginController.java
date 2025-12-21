@@ -1,6 +1,7 @@
 package com.hotel.controller;
 
-import javafx.event.ActionEvent; // C'est cette ligne qui vous manquait
+import com.hotel.dao.UserDAO; // Import du DAO
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
@@ -17,30 +18,32 @@ public class LoginController {
         String email = emailField.getText();
         String password = passwordField.getText();
 
-        // Vérification simple (admin / admin)
-        if ("admin".equals(email) && "admin".equals(password)) {
+        UserDAO userDAO = new UserDAO();
+
+        // Vérification via la base de données
+        if (userDAO.validateLogin(email, password)) {
             try {
-                // Redirection vers le Dashboard
                 com.hotel.App.setRoot("view/dashboard");
             } catch (IOException e) {
                 e.printStackTrace();
-                showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger le dashboard : " + e.getMessage());
+                showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger le dashboard.");
             }
         } else {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Email ou mot de passe incorrect.");
         }
     }
 
-    @FXML
-    private void handleRegister(ActionEvent event) {
-        System.out.println("Clic sur Inscription (Non implémenté)");
-    }
-
+    // ... Gardez la méthode showAlert et handleRegister inchangées ...
     private void showAlert(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void handleRegister(ActionEvent event) {
+        System.out.println("Inscription non implémentée");
     }
 }

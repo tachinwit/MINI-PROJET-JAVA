@@ -23,27 +23,90 @@
 /* =================================================================
    2. AUTHENTIFICATION (LOGIN)
    ================================================================= */
+/* =================================================================
+   STYLES DES CHAMPS DE TEXTE ET LABELS
+   ================================================================= */
+
+/* 1. Les Labels "Email" et "Password" */
+/* On cible les labels à l'intérieur du formulaire */
+.form .label {
+    -fx-text-fill: #dec286; /* Couleur Dorée (Accent) */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0; /* Un peu d'espace sous le texte */
+}
+
+/* 2. Les Champs de saisie (Text Field & Password Field) */
+.text-field {
+    /* Fond sombre transparent pour contraster avec le texte blanc */
+    -fx-background-color: rgba(15, 20, 35, 0.6);
+
+    /* Bordure subtile au repos */
+    -fx-border-color: rgba(222, 194, 134, 0.3); /* Doré très transparent */
+    -fx-border-width: 1px;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    /* Couleur du texte qu'on tape */
+    -fx-text-fill: white;
+
+    /* Couleur du curseur qui clignote */
+    -fx-highlight-fill: #dec286; /* Sélection dorée */
+    -fx-display-caret: true;
+
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+/* 3. Effet quand on clique dans le champ (Focus) */
+.text-field:focused {
+    /* Le fond s'éclaircit légèrement */
+    -fx-background-color: rgba(15, 20, 35, 0.8);
+
+    /* La bordure devient dorée et brillante */
+    -fx-border-color: #dec286;
+    -fx-border-width: 1.5px;
+
+    /* Une lueur dorée externe (Glow effect) */
+    -fx-effect: dropshadow(three-pass-box, rgba(222, 194, 134, 0.4), 10, 0, 0, 0);
+}
+
+/* Si tu veux changer la couleur du "placeholder" (texte gris par défaut) */
+.text-field {
+    -fx-prompt-text-fill: derive(gray, -30%);
+}
 .login-panel {
     -fx-alignment: center;
-    -fx-background-color: linear-gradient(to bottom, rgba(26, 36, 58, 0.92), rgba(26, 36, 58, 0.92));
+    /* CHANGEMENT 1 : Dégradé diagonal (to bottom right) */
+    /* On part d'un bleu plus clair/gris vers un bleu très sombre presque noir */
+    -fx-background-color: linear-gradient(to bottom right, #2D3B55, #0F1423);
 }
 
 .panel-header {
     -fx-alignment: center;
-    -fx-text-fill: -text-strong;
+    -fx-text-fill: white; /* ou -text-strong si défini */
     -fx-font-size: 24px;
     -fx-font-weight: bold;
+    /* OPTIONNEL : Une petite ombre portée sur le texte pour le faire ressortir */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 2);
 }
 
 .form {
-    -fx-background-color: rgba(255, 255, 255, 0.05);
+    /* CHANGEMENT 2 : Le fond du formulaire n'est plus plat */
+    /* Un léger dégradé vertical donne l'impression d'une surface bombée ou éclairée par le haut */
+    -fx-background-color: linear-gradient(to bottom, rgba(40, 50, 80, 0.95), rgba(20, 30, 60, 0.98));
+
+    /* Bordure plus subtile */
     -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1px;
+
     -fx-border-radius: 16;
     -fx-background-radius: 16;
     -fx-padding: 40;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 10);
-}
 
+    /* Ombre portée plus diffuse et plus sombre pour bien détacher la boite du fond */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 30, 0, 0, 15);
+}
 /* =================================================================
    3. STRUCTURE DASHBOARD & SIDEBAR
    ================================================================= */

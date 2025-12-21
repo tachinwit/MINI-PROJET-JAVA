@@ -1,29 +1,48 @@
 package com.hotel.controller;
 
+import com.hotel.dao.ClientDAO;
+import com.hotel.model.Client;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class ClientsController {
 
     @FXML private TextField rechercheField;
-    @FXML private TableView<?> clientsTable; // Remplacez <?> par <Client> quand vous aurez le modèle
+    @FXML private TableView<Client> clientsTable;
 
-    @FXML private TableColumn<?, Integer> idColumn;
-    @FXML private TableColumn<?, String> nomCompletColumn;
-    @FXML private TableColumn<?, String> emailColumn;
-    @FXML private TableColumn<?, String> telephoneColumn;
-    @FXML private TableColumn<?, String> historiqueColumn;
-    @FXML private TableColumn<?, String> actionsColumn;
+    @FXML private TableColumn<Client, Integer> idColumn;
+    @FXML private TableColumn<Client, String> nomCompletColumn;
+    @FXML private TableColumn<Client, String> emailColumn;
+    @FXML private TableColumn<Client, String> telephoneColumn;
+    @FXML private TableColumn<Client, String> historiqueColumn;
+    @FXML private TableColumn<Client, String> actionsColumn; // Pour les boutons (à faire plus tard)
 
     @FXML
     public void initialize() {
-        System.out.println("Vue Clients chargée");
+        // 1. Lier les colonnes aux données
+        idColumn.setCellValueFactory(cellData -> cellData.getValue().idProperty().asObject());
+        nomCompletColumn.setCellValueFactory(cellData -> cellData.getValue().nomCompletProperty());
+        emailColumn.setCellValueFactory(cellData -> cellData.getValue().emailProperty());
+        telephoneColumn.setCellValueFactory(cellData -> cellData.getValue().telephoneProperty());
+        historiqueColumn.setCellValueFactory(cellData -> cellData.getValue().historiqueProperty());
+
+        // 2. Charger les données
+        loadClients();
+    }
+
+    private void loadClients() {
+        ClientDAO clientDAO = new ClientDAO();
+        clientsTable.setItems(clientDAO.getAllClients());
     }
 
     @FXML
     private void handleAjouterClient() {
-        System.out.println("Bouton Ajouter Client cliqué");
+        // Pour l'instant, on ajoute un client de test pour vérifier que ça marche
+        ClientDAO dao = new ClientDAO();
+        dao.addClient("Jean Dupont", "jean@test.com", "0601020304", "VIP");
+
+        // On recharge la table pour voir le nouveau client
+        loadClients();
+        System.out.println("Client test ajouté !");
     }
 }

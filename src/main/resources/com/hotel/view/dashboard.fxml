@@ -41,12 +41,12 @@
                 <VBox spacing="8.0" VBox.vgrow="ALWAYS">
                     <padding><Insets left="15" right="15" /></padding>
 
-                    <Button maxWidth="Infinity" styleClass="nav-btn, active" text="📊   Dashboard" />
-                    <Button maxWidth="Infinity" styleClass="nav-btn" text="🛏   Chambres" />
-                    <Button maxWidth="Infinity" styleClass="nav-btn" text="👥   Clients" />
-                    <Button maxWidth="Infinity" styleClass="nav-btn" text="📅   Réservations" />
-                    <Button maxWidth="Infinity" styleClass="nav-btn" text="💳   Paiements" />
-                    <Button maxWidth="Infinity" styleClass="nav-btn" text="⚙   Paramètres" />
+                    <Button onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-btn, active" text="📊   Dashboard" />
+                    <Button onAction="#showRooms" maxWidth="Infinity" styleClass="nav-btn" text="🛏   Chambres" />
+                    <Button onAction="#showClients" maxWidth="Infinity" styleClass="nav-btn" text="👥   Clients" />
+                    <Button onAction="#showReservations" maxWidth="Infinity" styleClass="nav-btn" text="📅   Réservations" />
+                    <Button onAction="#showPayments" maxWidth="Infinity" styleClass="nav-btn" text="💳   Paiements" />
+                    <Button onAction="#showParametres" maxWidth="Infinity" styleClass="nav-btn" text="⚙   Paramètres" />
                 </VBox>
 
                 <VBox spacing="10.0">
