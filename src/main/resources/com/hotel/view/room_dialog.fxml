@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" style="-fx-padding: 20;" stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.RoomDialogController">
+
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Détails de la chambre" />
+
+    <VBox spacing="5">
+        <Label text="Numéro de chambre" />
+        <TextField fx:id="numeroField" promptText="Ex: 101" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Type" />
+        <ComboBox fx:id="typeCombo" maxWidth="Infinity" promptText="Sélectionner un type" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Prix par nuit (€)" />
+        <TextField fx:id="prixField" promptText="Ex: 85.00" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Statut initial" />
+        <ComboBox fx:id="statutCombo" maxWidth="Infinity" promptText="Sélectionner le statut" />
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10 0 0 0;">
+        <Button onAction="#handleCancel" styleClass="btn, btn-outline" text="Annuler" />
+        <Button onAction="#handleOk" styleClass="btn, btn-primary" text="Enregistrer" />
+    </HBox>
+</VBox>

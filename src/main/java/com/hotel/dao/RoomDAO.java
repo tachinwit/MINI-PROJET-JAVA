@@ -1,7 +1,7 @@
 package com.hotel.dao;
 
 import com.hotel.model.Room;
-import com.hotel.util.DatabaseConnection; // Assurez-vous d'avoir créé cette classe dans com.hotel.util
+import com.hotel.util.DatabaseConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class RoomDAO {
 
@@ -18,8 +19,8 @@ public class RoomDAO {
         String query = "SELECT * FROM rooms ORDER BY id ASC";
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query);
-             ResultSet rs = pstmt.executeQuery()) {
+             Statement stmt = conn.createStatement(); // Utilisation de Statement simple ici c'est suffisant
+             ResultSet rs = stmt.executeQuery(query)) {
 
             while (rs.next()) {
                 Room room = new Room(
@@ -38,23 +39,25 @@ public class RoomDAO {
         return rooms;
     }
 
-    // Ajouter une nouvelle chambre
-    public void addRoom(String numero, String type, double prix, String etat) {
+    // --- MISE À JOUR IMPORTANTE ICI ---
+    // Ajouter une nouvelle chambre (Prend un objet Room en paramètre)
+    public void addRoom(Room room) {
         String query = "INSERT INTO rooms (numero, type, prix, etat) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
-            pstmt.setString(1, numero);
-            pstmt.setString(2, type);
-            pstmt.setDouble(3, prix);
-            pstmt.setString(4, etat);
+            pstmt.setString(1, room.getNumero());
+            pstmt.setString(2, room.getType());
+            pstmt.setDouble(3, room.getPrix());
+            pstmt.setString(4, room.getEtat());
 
             pstmt.executeUpdate();
-            System.out.println("Chambre " + numero + " ajoutée avec succès !");
+            System.out.println("Chambre " + room.getNumero() + " ajoutée avec succès !");
 
         } catch (SQLException e) {
             System.err.println("Erreur lors de l'ajout de la chambre : " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -86,6 +89,27 @@ public class RoomDAO {
             pstmt.executeUpdate();
 
         } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    // Mettre à jour les infos d'une chambre
+    public void updateRoom(Room room) {
+        String query = "UPDATE rooms SET numero = ?, type = ?, prix = ?, etat = ? WHERE id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setString(1, room.getNumero());
+            pstmt.setString(2, room.getType());
+            pstmt.setDouble(3, room.getPrix());
+            pstmt.setString(4, room.getEtat());
+            pstmt.setInt(5, room.getId());
+
+            pstmt.executeUpdate();
+            System.out.println("Chambre ID " + room.getId() + " mise à jour.");
+
+        } catch (SQLException e) {
+            System.err.println("Erreur mise à jour chambre : " + e.getMessage());
             e.printStackTrace();
         }
     }

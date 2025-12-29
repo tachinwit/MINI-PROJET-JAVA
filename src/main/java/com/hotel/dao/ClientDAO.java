@@ -32,18 +32,53 @@ public class ClientDAO {
         return clients;
     }
 
-    // Ajouter un client
-    public void addClient(String nom, String email, String tel, String historique) {
+    // Ajouter un client (Prend un objet Client)
+    public void addClient(Client client) {
         String query = "INSERT INTO clients (nom_complet, email, telephone, historique) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
-            pstmt.setString(1, nom);
-            pstmt.setString(2, email);
-            pstmt.setString(3, tel);
-            pstmt.setString(4, historique);
+            pstmt.setString(1, client.getNomComplet());
+            pstmt.setString(2, client.getEmail());
+            pstmt.setString(3, client.getTelephone());
+            pstmt.setString(4, client.getHistorique());
 
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Modifier un client existant
+    public void updateClient(Client client) {
+        String query = "UPDATE clients SET nom_complet = ?, email = ?, telephone = ?, historique = ? WHERE id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setString(1, client.getNomComplet());
+            pstmt.setString(2, client.getEmail());
+            pstmt.setString(3, client.getTelephone());
+            pstmt.setString(4, client.getHistorique());
+            pstmt.setInt(5, client.getId());
+
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Supprimer un client
+    public void deleteClient(int id) {
+        String query = "DELETE FROM clients WHERE id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, id);
             pstmt.executeUpdate();
 
         } catch (SQLException e) {

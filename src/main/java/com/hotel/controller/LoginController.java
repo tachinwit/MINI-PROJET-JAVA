@@ -1,6 +1,6 @@
 package com.hotel.controller;
 
-import com.hotel.dao.UserDAO; // Import du DAO
+import com.hotel.dao.UserDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -20,7 +20,6 @@ public class LoginController {
 
         UserDAO userDAO = new UserDAO();
 
-        // Vérification via la base de données
         if (userDAO.validateLogin(email, password)) {
             try {
                 com.hotel.App.setRoot("view/dashboard");
@@ -33,17 +32,28 @@ public class LoginController {
         }
     }
 
-    // ... Gardez la méthode showAlert et handleRegister inchangées ...
+    @FXML
+    private void handleRegister(ActionEvent event) {
+        try {
+            // Redirection vers la page d'inscription
+            com.hotel.App.setRoot("view/register");
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page d'inscription.");
+        }
+    }
+
+    @FXML
+    private void handleForgotPassword(ActionEvent event) {
+        // Pour l'instant, on affiche une simple info car l'envoi d'email demande un serveur SMTP
+        showAlert(Alert.AlertType.INFORMATION, "Information", "Veuillez contacter l'administrateur pour réinitialiser votre mot de passe.");
+    }
+
     private void showAlert(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-    }
-
-    @FXML
-    private void handleRegister(ActionEvent event) {
-        System.out.println("Inscription non implémentée");
     }
 }

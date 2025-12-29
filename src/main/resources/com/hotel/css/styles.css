@@ -265,3 +265,108 @@
     -fx-text-fill: #1f2643;
     -fx-font-weight: bold;
 }
+
+/* Styles pour les cartes du Dashboard amélioré */
+.card {
+    /* ... Vos styles .card existants doivent être ici ... */
+    -fx-padding: 20px; /* Augmenter un peu le padding */
+}
+
+.card-blue .card-icon-container { -fx-background-color: #3b82f6; }
+.card-orange .card-icon-container { -fx-background-color: #f97316; }
+.card-green .card-icon-container { -fx-background-color: #22c55e; }
+.card-red .card-icon-container { -fx-background-color: #ef4444; }
+
+.card-icon-container {
+    -fx-background-radius: 50%;
+    -fx-min-width: 50px;
+    -fx-min-height: 50px;
+    -fx-max-width: 50px;
+    -fx-max-height: 50px;
+    -fx-alignment: center;
+}
+
+/* Style pour la liste des réservations récentes */
+.recent-item {
+    -fx-padding: 10px 0;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+    -fx-border-width: 1px;
+}
+
+/* Style pour le graphique */
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #e2e8f0;
+}
+.default-color0.chart-series-area-line { -fx-stroke: #3b82f6; }
+.default-color0.chart-series-area-fill { -fx-fill: rgba(59, 130, 246, 0.2); }
+/* --- Barre Supérieure Dark --- */
+.topbar-dark {
+    -fx-background-color: #1e293b; /* Bleu nuit foncé */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-padding: 15 25;
+}
+
+/* Titre "Hotel" */
+.topbar-title-dark {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* --- Barre de Recherche --- */
+.search-bar-dark {
+    -fx-background-color: #334155; /* Gris bleu plus clair que le fond */
+    -fx-background-radius: 5;
+    -fx-border-color: #475569;
+    -fx-border-radius: 5;
+    -fx-padding: 5 10;
+    -fx-min-width: 250px;
+}
+
+.search-field-dark {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-padding: 0;
+}
+
+/* Enlève le focus bleu par défaut de JavaFX sur le champ texte */
+.search-field-dark:focused {
+    -fx-background-color: transparent;
+}
+
+/* --- Boutons de Droite --- */
+
+/* Bouton Cloche (Carré blanc) */
+.icon-btn-white {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-min-width: 35px;
+    -fx-min-height: 35px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.icon-btn-white:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+/* Bouton Déconnexion (Sombre avec bordure) */
+.btn-logout-dark {
+    -fx-background-color: #1e293b; /* Même que le fond */
+    -fx-border-color: #334155;
+    -fx-border-radius: 4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 15;
+}
+
+.btn-logout-dark:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}

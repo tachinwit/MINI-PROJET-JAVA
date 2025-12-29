@@ -25,4 +25,23 @@ public class UserDAO {
             return false;
         }
     }
+
+    public boolean registerUser(String name, String email, String password) {
+        String query = "INSERT INTO users (nom_complet, email, password) VALUES (?, ?, ?)";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setString(1, name);
+            pstmt.setString(2, email);
+            pstmt.setString(3, password); // Pensez à hacher le mot de passe en production
+
+            int rowsAffected = pstmt.executeUpdate();
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

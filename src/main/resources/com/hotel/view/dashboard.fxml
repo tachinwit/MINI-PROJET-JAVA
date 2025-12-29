@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
@@ -17,7 +23,7 @@
 <BorderPane fx:id="mainContainer" prefHeight="800.0" prefWidth="1200.0"
             styleClass="dashboard-panel"
             stylesheets="@../css/styles.css"
-            xmlns="http://javafx.com/javafx/17"
+            xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.hotel.controller.DashboardController">
 
@@ -40,19 +46,17 @@
 
                 <VBox spacing="8.0" VBox.vgrow="ALWAYS">
                     <padding><Insets left="15" right="15" /></padding>
-
-                    <Button onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-btn, active" text="📊   Dashboard" />
-                    <Button onAction="#showRooms" maxWidth="Infinity" styleClass="nav-btn" text="🛏   Chambres" />
-                    <Button onAction="#showClients" maxWidth="Infinity" styleClass="nav-btn" text="👥   Clients" />
-                    <Button onAction="#showReservations" maxWidth="Infinity" styleClass="nav-btn" text="📅   Réservations" />
-                    <Button onAction="#showPayments" maxWidth="Infinity" styleClass="nav-btn" text="💳   Paiements" />
-                    <Button onAction="#showParametres" maxWidth="Infinity" styleClass="nav-btn" text="⚙   Paramètres" />
+                    <Button maxWidth="Infinity" onAction="#showDashboard" styleClass="nav-btn, active" text="📊   Dashboard" />
+                    <Button maxWidth="Infinity" onAction="#showRooms" styleClass="nav-btn" text="🛏   Chambres" />
+                    <Button maxWidth="Infinity" onAction="#showClients" styleClass="nav-btn" text="👥   Clients" />
+                    <Button maxWidth="Infinity" onAction="#showReservations" styleClass="nav-btn" text="📅   Réservations" />
+                    <Button maxWidth="Infinity" onAction="#showPayments" styleClass="nav-btn" text="💳   Paiements" />
+                    <Button maxWidth="Infinity" onAction="#showParametres" styleClass="nav-btn" text="⚙   Paramètres" />
                 </VBox>
 
                 <VBox spacing="10.0">
                     <padding><Insets bottom="30" left="15" right="15" /></padding>
-                    <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-btn"
-                            style="-fx-text-fill: #ff4757;" text="🚪   Déconnexion" />
+                    <Button maxWidth="Infinity" onAction="#handleLogout" style="-fx-text-fill: #ff4757;" styleClass="nav-btn" text="🚪   Déconnexion" />
                 </VBox>
             </children>
         </VBox>
@@ -64,21 +68,18 @@
                 <children>
                     <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
                         <Label styleClass="topbar-brand" text="Vue d'ensemble" />
-
                         <Region prefWidth="20" />
-
                         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search, search-wide">
-                            <Label text="🔍" style="-fx-text-fill: #6c7293;" />
+                            <Label style="-fx-text-fill: #6c7293;" text="🔍" />
                             <TextField promptText="Rechercher..." HBox.hgrow="ALWAYS" />
                         </HBox>
                     </HBox>
-
                     <HBox alignment="CENTER_RIGHT" spacing="15">
                         <Button styleClass="icon-btn" text="🔔" />
                         <HBox alignment="CENTER" spacing="10">
                             <VBox alignment="CENTER_RIGHT">
-                                <Label text="Admin" style="-fx-text-fill: #f3f4f8; -fx-font-weight: bold;" />
-                                <Label text="Connecté" style="-fx-text-fill: #6c7293; -fx-font-size: 10px;" />
+                                <Label style="-fx-text-fill: #f3f4f8; -fx-font-weight: bold;" text="Admin" />
+                                <Label style="-fx-text-fill: #6c7293; -fx-font-size: 10px;" text="Connecté" />
                             </VBox>
                             <Circle fill="#d9c993" radius="18.0" stroke="WHITE" strokeType="INSIDE" />
                         </HBox>
@@ -86,15 +87,94 @@
                 </children>
             </HBox>
 
-            <StackPane fx:id="contentArea" styleClass="panel" VBox.vgrow="ALWAYS">
-                <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <content>
+                        <GridPane hgap="20" vgap="20">
+                            <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="70" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="30" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="NEVER" />
+                                <RowConstraints vgrow="ALWAYS" minHeight="400" />
+                            </rowConstraints>
 
-                <VBox alignment="CENTER" spacing="15">
-                    <Label text="Bienvenue dans votre gestionnaire d'hôtel"
-                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1f2643;" />
-                    <Label text="Sélectionnez une section dans le menu pour commencer la gestion."
-                           style="-fx-text-fill: #6c7293;" />
-                </VBox>
+                            <HBox spacing="20" GridPane.columnSpan="2" GridPane.rowIndex="0">
+                                <HBox styleClass="card, card-blue" HBox.hgrow="ALWAYS">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="card-title" text="Total Chambres" />
+                                        <Label fx:id="lblTotalChambres" styleClass="card-value" text="120" />
+                                        <Label styleClass="text-secondary" text="Capacité totale" />
+                                    </VBox>
+                                    <StackPane styleClass="card-icon-container">
+                                        <Label text="🛏" style="-fx-text-fill: white; -fx-font-size: 24px;"/>
+                                    </StackPane>
+                                </HBox>
+
+                                <HBox styleClass="card, card-orange" HBox.hgrow="ALWAYS">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="card-title" text="Occupées" />
+                                        <Label fx:id="lblChambresOccupees" styleClass="card-value" text="92" />
+                                        <Label styleClass="text-secondary" text="En cours" />
+                                    </VBox>
+                                    <StackPane styleClass="card-icon-container">
+                                        <Label text="👥" style="-fx-text-fill: white; -fx-font-size: 24px;"/>
+                                    </StackPane>
+                                </HBox>
+
+                                <HBox styleClass="card, card-green" HBox.hgrow="ALWAYS">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="card-title" text="Taux d'Occupation" />
+                                        <Label fx:id="lblTauxOccupation" styleClass="card-value" text="76.6%" />
+                                        <Label styleClass="text-secondary" text="Performance" />
+                                    </VBox>
+                                    <StackPane styleClass="card-icon-container">
+                                        <Label text="📈" style="-fx-text-fill: white; -fx-font-size: 24px;"/>
+                                    </StackPane>
+                                </HBox>
+
+                                <HBox styleClass="card, card-red" HBox.hgrow="ALWAYS">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="card-title" text="Revenu Total" />
+                                        <Label fx:id="lblRevenuTotal" styleClass="card-value" text="15,430 €" />
+                                        <Label styleClass="text-secondary" text="Ce mois-ci" />
+                                    </VBox>
+                                    <StackPane styleClass="card-icon-container">
+                                        <Label text="💰" style="-fx-text-fill: white; -fx-font-size: 24px;"/>
+                                    </StackPane>
+                                </HBox>
+                            </HBox>
+
+                            <VBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label styleClass="card-title" text="Aperçu des Revenus" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <HBox style="-fx-background-color: #f3f4f8; -fx-padding: 5 10; -fx-background-radius: 5;">
+                                        <Label text="Cette année ▼" style="-fx-text-fill: #6c7293; -fx-font-size: 12px;"/>
+                                    </HBox>
+                                </HBox>
+                                <AreaChart fx:id="revenueChart" titleSide="TOP" VBox.vgrow="ALWAYS">
+                                    <xAxis><CategoryAxis label="Mois" /></xAxis>
+                                    <yAxis><NumberAxis label="Revenu (€)" /></yAxis>
+                                </AreaChart>
+                            </VBox>
+
+                            <VBox styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label styleClass="card-title" text="Dernières Réservations" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#showReservations" style="-fx-background-color: transparent; -fx-text-fill: #3b82f6;" text="Voir tout" />
+                                </HBox>
+
+                                <VBox fx:id="recentReservationsList" spacing="10" VBox.vgrow="ALWAYS">
+                                </VBox>
+                            </VBox>
+
+                        </GridPane>
+                    </content>
+                </ScrollPane>
             </StackPane>
         </VBox>
     </center>

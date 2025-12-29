@@ -17,7 +17,20 @@ public class Client {
         this.historique = new SimpleStringProperty(historique);
     }
 
-    // Getters pour JavaFX (Obligatoires pour la TableView)
+    // --- Getters classiques (Nécessaires pour le DAO) ---
+    public int getId() { return id.get(); }
+    public String getNomComplet() { return nomComplet.get(); }
+    public String getEmail() { return email.get(); }
+    public String getTelephone() { return telephone.get(); }
+    public String getHistorique() { return historique.get(); }
+
+    // --- Setters (Pour la modification) ---
+    public void setNomComplet(String nom) { this.nomComplet.set(nom); }
+    public void setEmail(String email) { this.email.set(email); }
+    public void setTelephone(String tel) { this.telephone.set(tel); }
+    public void setHistorique(String hist) { this.historique.set(hist); }
+
+    // --- Propriétés JavaFX (Pour le TableView) ---
     public IntegerProperty idProperty() { return id; }
     public StringProperty nomCompletProperty() { return nomComplet; }
     public StringProperty emailProperty() { return email; }

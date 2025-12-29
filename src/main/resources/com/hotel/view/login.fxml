@@ -50,7 +50,7 @@
 
                     <HBox alignment="CENTER_RIGHT" style="-fx-padding: 0 0 8px 0;">
                         <children>
-                            <Hyperlink styleClass="link" text="Mot de passe oublié ?" />
+                            <Hyperlink onAction="#handleForgotPassword" styleClass="link" text="Mot de passe oublié ?" />
                         </children>
                     </HBox>
 
