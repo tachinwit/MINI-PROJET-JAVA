@@ -1,35 +1,56 @@
 package com.hotel.controller;
 
+import com.hotel.dao.PaymentDAO;
+import com.hotel.model.Payment;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import java.io.IOException;
+import java.time.LocalDate;
 
 public class PaiementsController {
 
-    @FXML private TableView<?> paymentsTable; // Remplacez <?> par <Paiement>
-    @FXML private TableColumn<?, Integer> idColumn;
-    @FXML private TableColumn<?, String> clientColumn;
-    @FXML private TableColumn<?, Double> montantColumn;
-    @FXML private TableColumn<?, String> methodeColumn;
-    @FXML private TableColumn<?, String> dateColumn;
+    @FXML private TableView<Payment> paymentsTable;
+    @FXML private TableColumn<Payment, Integer> idColumn;
+    @FXML private TableColumn<Payment, LocalDate> dateColumn;
+    @FXML private TableColumn<Payment, String> clientColumn;
+    @FXML private TableColumn<Payment, Double> montantColumn;
+    @FXML private TableColumn<Payment, String> methodeColumn;
 
-    @FXML private TextField montantField;
-    @FXML private ChoiceBox<String> methodeChoiceBox;
+    private PaymentDAO paymentDAO;
 
     @FXML
     public void initialize() {
-        // Initialisation éventuelle de la ChoiceBox si pas fait dans le FXML
+        paymentDAO = new PaymentDAO();
+
+        // Liaison des colonnes
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        clientColumn.setCellValueFactory(new PropertyValueFactory<>("clientName"));
+        montantColumn.setCellValueFactory(new PropertyValueFactory<>("montant"));
+        methodeColumn.setCellValueFactory(new PropertyValueFactory<>("methode"));
+
+        loadPayments();
+    }
+
+    private void loadPayments() {
+        ObservableList<Payment> list = paymentDAO.getAllPayments();
+        paymentsTable.setItems(list);
     }
 
     @FXML
-    private void handleEnregistrerPaiement() {
-        System.out.println("Enregistrement du paiement : " + montantField.getText());
+    public void handleNouveauPaiement() {
+        System.out.println("Ouvrir dialogue nouveau paiement (Prochaine étape)");
+        // TODO: Ouvrir la fenêtre de dialogue
     }
 
-    @FXML
-    private void handleGenererFacture() {
-        System.out.println("Génération de facture...");
-    }
+    // --- Navigation ---
+    @FXML public void showDashboard() throws IOException { com.hotel.App.setRoot("view/dashboard"); }
+    @FXML public void showRooms() throws IOException { com.hotel.App.setRoot("view/chambres"); }
+    @FXML public void showClients() throws IOException { com.hotel.App.setRoot("view/clients"); }
+    @FXML public void showReservations() throws IOException { com.hotel.App.setRoot("view/reservations"); }
+    @FXML public void showParametres() throws IOException { com.hotel.App.setRoot("view/parametres"); }
+    @FXML public void handleLogout() throws IOException { com.hotel.App.setRoot("view/login"); }
 }
