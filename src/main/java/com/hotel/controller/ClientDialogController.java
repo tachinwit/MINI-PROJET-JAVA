@@ -11,25 +11,36 @@ public class ClientDialogController {
 
     @FXML private TextField nomField;
     @FXML private TextField emailField;
+
+    // CORRECTION ICI : Le nom doit être identique à fx:id="telField" du FXML
     @FXML private TextField telField;
+
     @FXML private TextArea historiqueArea;
 
     private Stage dialogStage;
-    private Client client;
     private boolean okClicked = false;
+    private int currentId = 0;
 
     public void setDialogStage(Stage dialogStage) {
         this.dialogStage = dialogStage;
     }
 
-    // Pré-remplir le formulaire (Modification)
     public void setClient(Client client) {
-        this.client = client;
         if (client != null) {
+            this.currentId = client.getId();
             nomField.setText(client.getNomComplet());
             emailField.setText(client.getEmail());
+
+            // Utilisation du nouveau nom correct
             telField.setText(client.getTelephone());
+
             historiqueArea.setText(client.getHistorique());
+        } else {
+            this.currentId = 0; // Nouveau client
+            nomField.setText("");
+            emailField.setText("");
+            telField.setText(""); // Reset champ téléphone
+            historiqueArea.setText("");
         }
     }
 
@@ -37,16 +48,12 @@ public class ClientDialogController {
         return okClicked;
     }
 
-    // Récupérer les données saisies
     public Client getClient() {
-        // Si on modifie un client existant, on garde son ID
-        int id = (client != null) ? client.getId() : 0;
-
         return new Client(
-                id,
+                currentId,
                 nomField.getText(),
                 emailField.getText(),
-                telField.getText(),
+                telField.getText(), // Récupération via le bon champ
                 historiqueArea.getText()
         );
     }
@@ -67,20 +74,21 @@ public class ClientDialogController {
     private boolean isInputValid() {
         String errorMessage = "";
 
-        if (nomField.getText() == null || nomField.getText().isEmpty()) {
+        if (nomField.getText() == null || nomField.getText().trim().isEmpty()) {
             errorMessage += "Nom invalide !\n";
         }
-        if (emailField.getText() == null || emailField.getText().isEmpty()) {
+        if (emailField.getText() == null || emailField.getText().trim().isEmpty()) {
             errorMessage += "Email invalide !\n";
         }
+        // Optionnel : Ajouter validation téléphone si besoin
 
-        if (errorMessage.isEmpty()) {
+        if (errorMessage.length() == 0) {
             return true;
         } else {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.initOwner(dialogStage);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Champs invalides");
+            alert.setTitle("Champs Invalides");
+            alert.setHeaderText("Veuillez corriger les champs invalides");
             alert.setContentText(errorMessage);
             alert.showAndWait();
             return false;

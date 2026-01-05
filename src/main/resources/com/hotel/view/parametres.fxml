@@ -1,81 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox spacing="16" styleClass="panel, dashboard-panel" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.ParametresController">
-    
-    <HBox alignment="CENTER_LEFT" styleClass="topbar">
-        <children>
-            <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
-                <Label styleClass="topbar-brand" text="Hotel" />
-                <HBox alignment="CENTER_LEFT" maxWidth="360" minWidth="220" spacing="10" styleClass="search, search-wide">
-                    <Label text="🔍" />
-                    <TextField promptText="Q Search..." HBox.hgrow="ALWAYS" />
-                </HBox>
-            </HBox>
-            <HBox alignment="CENTER_RIGHT" spacing="12">
-                <Button styleClass="icon-btn" text="🔔" />
-                <Button styleClass="btn, btn-outline, btn-small" text="Déconnexion" />
-            </HBox>
-        </children>
+<VBox styleClass="standard-view" stylesheets="@../css/styles.css" spacing="20"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.ParametresController">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" styleClass="view-header" spacing="20">
+        <VBox>
+            <Label styleClass="view-title" text="Paramètres" />
+            <Label styleClass="view-subtitle" text="Gestion du profil, de l'équipe et de la configuration" />
+        </VBox>
     </HBox>
 
-    <VBox spacing="12" styleClass="table-card">
-        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-            <Label styleClass="title" text="Paramètres / Admin" HBox.hgrow="ALWAYS" />
-            <Label styleClass="muted" text="Profils, employés, configuration" />
-        </HBox>
-        
-        <HBox spacing="8" styleClass="tabs">
-            <Button fx:id="profilTab" styleClass="tab, active" text="Profil" />
-            <Button fx:id="employesTab" styleClass="tab" text="Employés" />
-            <Button fx:id="configTab" styleClass="tab" text="Config" />
-        </HBox>
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
 
-        <GridPane hgap="12" vgap="12">
-            <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-            </columnConstraints>
-
-            <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="0">
-                <Label styleClass="title" text="Profil" />
-                <Label styleClass="field" text="Nouveau mot de passe" />
-                <PasswordField fx:id="nouveauMotDePasseField" promptText="******" styleClass="input, slim" />
-                <Button fx:id="updatePasswordButton" onAction="#handleUpdatePassword" styleClass="btn, btn-primary, btn-small" text="Mettre à jour" />
+        <VBox spacing="20" prefWidth="380">
+            <VBox fx:id="configSection" styleClass="content-card" spacing="15" VBox.vgrow="ALWAYS">
+                <Label text="Configuration Hôtel" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -primary-dark;"/>
+                <Separator />
+                <VBox spacing="5">
+                    <Label text="Nom de l'établissement" style="-fx-text-fill: -text-gray; -fx-font-size: 12px;"/>
+                    <TextField fx:id="nomHotelField" promptText="Ex: Hotel Luxe" style="-fx-font-size: 14px;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Taxe de séjour / TVA (%)" style="-fx-text-fill: -text-gray; -fx-font-size: 12px;"/>
+                    <TextField fx:id="taxesField" promptText="20.0" style="-fx-font-size: 14px;"/>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="Enregistrer la configuration" onAction="#handleSaveConfig" styleClass="btn-primary" maxWidth="Infinity" />
             </VBox>
+        </VBox>
 
-            <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="1">
-                <Label styleClass="title" text="Employés" />
-                <TableView fx:id="employesTable" prefHeight="150" styleClass="table-view">
-                    <columns>
-                        <TableColumn fx:id="emailColumn" prefWidth="150" text="Email" />
-                        <TableColumn fx:id="roleColumn" prefWidth="80" text="Rôle" />
-                    </columns>
-                </TableView>
-            </VBox>
+        <VBox fx:id="employeesSection" styleClass="content-card" HBox.hgrow="ALWAYS" spacing="10">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Liste des Employés" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -primary-dark;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nouvel Employé" onAction="#handleAddUser" styleClass="btn-primary" style="-fx-font-size: 11px;"/>
+            </HBox>
 
-            <VBox spacing="12" styleClass="table-card, inner" GridPane.columnIndex="2">
-                <Label styleClass="title" text="Config" />
-                <Label styleClass="field" text="Taxes" />
-                <TextField fx:id="taxesField" styleClass="input, slim" text="10" />
-                <Label styleClass="field" text="Nom hôtel" />
-                <TextField fx:id="nomHotelField" styleClass="input, slim" text="Hotel Nova" />
-            </VBox>
-         <rowConstraints>
-            <RowConstraints />
-         </rowConstraints>
-        </GridPane>
-    </VBox>
+            <TableView fx:id="employesTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="emailColumn" text="Identifiant / Email" />
+                    <TableColumn fx:id="roleColumn" maxWidth="150" text="Rôle" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="actionsColumn" maxWidth="100" text="Actions" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
 </VBox>

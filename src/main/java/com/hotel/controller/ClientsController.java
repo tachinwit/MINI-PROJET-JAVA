@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region; // <--- C'EST L'IMPORT QUI MANQUAIT !
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -27,7 +28,7 @@ public class ClientsController {
     @FXML private TableColumn<Client, String> emailColumn;
     @FXML private TableColumn<Client, String> telephoneColumn;
     @FXML private TableColumn<Client, String> historiqueColumn;
-    @FXML private TableColumn<Client, Void> actionsColumn; // Colonne boutons
+    @FXML private TableColumn<Client, Void> actionsColumn;
 
     private ClientDAO clientDAO;
     private ObservableList<Client> clientList;
@@ -36,51 +37,43 @@ public class ClientsController {
     public void initialize() {
         clientDAO = new ClientDAO();
 
-        // 1. Lier les données
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         nomCompletColumn.setCellValueFactory(new PropertyValueFactory<>("nomComplet"));
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
         telephoneColumn.setCellValueFactory(new PropertyValueFactory<>("telephone"));
         historiqueColumn.setCellValueFactory(new PropertyValueFactory<>("historique"));
 
-        // 2. Créer les boutons Modifier / Supprimer
-        actionsColumn.setCellFactory(new Callback<>() {
-            @Override
-            public TableCell<Client, Void> call(TableColumn<Client, Void> param) {
-                return new TableCell<>() {
-                    private final Button editBtn = new Button("Modifier");
-                    private final Button deleteBtn = new Button("Supprimer");
-                    private final HBox pane = new HBox(10, editBtn, deleteBtn);
-
-                    {
-                        editBtn.setStyle("-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px;");
-                        deleteBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px;");
-
-                        editBtn.setOnAction(event -> handleModifierClient(getTableView().getItems().get(getIndex())));
-                        deleteBtn.setOnAction(event -> handleSupprimerClient(getTableView().getItems().get(getIndex())));
-                    }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty) {
-                            setGraphic(null);
-                        } else {
-                            setGraphic(pane);
-                        }
-                    }
-                };
-            }
-        });
-
+        setupActionsColumn();
         loadClients();
         setupSearch();
+    }
+
+    private void setupActionsColumn() {
+        actionsColumn.setCellFactory(param -> new TableCell<>() {
+            private final Button editBtn = new Button("Modifier");
+            private final Button deleteBtn = new Button("Supprimer");
+            private final HBox pane = new HBox(10, editBtn, deleteBtn);
+
+            {
+                editBtn.setStyle("-fx-background-color: #d9c993; -fx-text-fill: white; -fx-font-size: 11px; -fx-cursor: hand;");
+                deleteBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-cursor: hand;");
+
+                editBtn.setOnAction(event -> handleModifierClient(getTableView().getItems().get(getIndex())));
+                deleteBtn.setOnAction(event -> handleSupprimerClient(getTableView().getItems().get(getIndex())));
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : pane);
+            }
+        });
     }
 
     private void loadClients() {
         clientList = clientDAO.getAllClients();
         clientsTable.setItems(clientList);
-        setupSearch();
+        setupSearch(); // Ré-appliquer le filtre si nécessaire
     }
 
     private void setupSearch() {
@@ -89,7 +82,6 @@ public class ClientsController {
             filteredData.setPredicate(client -> {
                 if (newValue == null || newValue.isEmpty()) return true;
                 String lowerCaseFilter = newValue.toLowerCase();
-
                 return client.getNomComplet().toLowerCase().contains(lowerCaseFilter) ||
                         client.getEmail().toLowerCase().contains(lowerCaseFilter);
             });
@@ -112,7 +104,7 @@ public class ClientsController {
         alert.setHeaderText("Supprimer " + client.getNomComplet() + " ?");
         alert.setContentText("Cette action est irréversible.");
 
-        if (alert.showAndWait().get() == ButtonType.OK) {
+        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             clientDAO.deleteClient(client.getId());
             loadClients();
         }
@@ -121,7 +113,7 @@ public class ClientsController {
     private void showClientDialog(Client clientToEdit) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/hotel/view/client_dialog.fxml"));
-            VBox page = loader.load();
+            Region page = loader.load(); // Maintenant "Region" est reconnu grâce à l'import
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle(clientToEdit == null ? "Ajouter Client" : "Modifier Client");
@@ -145,6 +137,8 @@ public class ClientsController {
             }
         } catch (IOException e) {
             e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de l'ouverture de la fenêtre : " + e.getMessage());
+            alert.showAndWait();
         }
     }
 }

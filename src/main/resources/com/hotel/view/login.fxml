@@ -1,67 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<StackPane stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.LoginController">
+<HBox prefHeight="600" prefWidth="1000" styleClass="login-view" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.LoginController">
 
-    <VBox alignment="CENTER" spacing="24" styleClass="login-panel">
-        <children>
-            <VBox alignment="CENTER" spacing="10" styleClass="panel-header">
-                <children>
-                    <Label alignment="CENTER" minHeight="42" minWidth="42">
-                        <graphic>
-                            <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                                <image>
-                                    <Image url="@../../../../images/logo.png" />
-                                </image>
-                            </ImageView>
-                        </graphic>
-                    </Label>
-                    <Label styleClass="panel-header" text="Se connecter" />
-                </children>
-            </VBox>
+    <StackPane minWidth="380" prefWidth="380" styleClass="login-hero">
+        <VBox alignment="CENTER" spacing="15">
+            <StackPane>
+                <Circle fill="TRANSPARENT" radius="60" stroke="#e2cf98" strokeWidth="2" />
+                <ImageView fitHeight="80" fitWidth="80" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../images/logo.png" />
+                    </image>
+                </ImageView>
+            </StackPane>
 
-            <VBox maxWidth="460" minWidth="460" styleClass="form">
-                <children>
-                    <Label styleClass="field" text="Email" />
-                    <HBox alignment="CENTER_LEFT" styleClass="input">
-                        <children>
-                            <Label style="-fx-font-size: 16px;" text="✉" />
-                            <TextField fx:id="emailField" promptText="admin" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
+            <Label style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; -fx-letter-spacing: 3;" text="HOTEL LUXE" />
+            <Label style="-fx-text-fill: #a0aec0; -fx-font-size: 14px; -fx-font-style: italic;" text="L'art de recevoir." />
+        </VBox>
+    </StackPane>
+   <StackPane HBox.hgrow="ALWAYS">
+      <children>
+      
+          <VBox alignment="CENTER" minWidth="450.0" spacing="40" styleClass="login-sidebar">
+      
+              <VBox alignment="CENTER_LEFT" maxWidth="380" spacing="5">
+                  <Label styleClass="sidebar-title" text="Espace Administration" />
+                  <Label styleClass="sidebar-subtitle" text="Veuillez vous identifier pour accéder au dashboard." />
+              </VBox>
+      
+              <VBox maxWidth="380" spacing="25">
+                  <VBox spacing="8">
+                      <Label styleClass="input-label" text="IDENTIFIANT / EMAIL" />
+                      <HBox alignment="CENTER_LEFT" prefHeight="50" styleClass="input-box">
+                          <TextField fx:id="emailField" promptText="admin@luxe-hotel.com" styleClass="transparent-input" HBox.hgrow="ALWAYS" />
+                      </HBox>
+                  </VBox>
+      
+                  <VBox spacing="8">
+                      <HBox alignment="CENTER_LEFT">
+                          <Label styleClass="input-label" text="MOT DE PASSE" />
+                          <Region HBox.hgrow="ALWAYS" />
+                          <Hyperlink onAction="#handleForgotPassword" styleClass="link-small" text="Mot de passe oublié ?" />
+                      </HBox>
+                      <HBox alignment="CENTER_LEFT" prefHeight="50" styleClass="input-box">
+                          <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="transparent-input" HBox.hgrow="ALWAYS" />
+                      </HBox>
+                  </VBox>
+      
+                  <Button maxWidth="Infinity" onAction="#handleLogin" prefHeight="55" styleClass="btn-gold" text="ACCÉDER À L'ESPACE" />
+              </VBox>
+      
+              <VBox alignment="BOTTOM_CENTER" style="-fx-padding: 0 0 30 0;" VBox.vgrow="ALWAYS">
+                  <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" text="© 2026 Hotel Luxe Collection" />
+              </VBox>
+      
+          </VBox>
+      </children>
+   </StackPane>
 
-                    <Label styleClass="field" text="Mot de passe" />
-                    <HBox alignment="CENTER_LEFT" styleClass="input">
-                        <children>
-                            <Label style="-fx-font-size: 16px;" text="🔒" />
-                            <PasswordField fx:id="passwordField" promptText="admin" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-
-                    <HBox alignment="CENTER_RIGHT" style="-fx-padding: 0 0 8px 0;">
-                        <children>
-                            <Hyperlink onAction="#handleForgotPassword" styleClass="link" text="Mot de passe oublié ?" />
-                        </children>
-                    </HBox>
-
-                    <HBox spacing="12">
-                        <children>
-                            <Button defaultButton="true" onAction="#handleLogin" styleClass="btn, btn-primary" text="Se connecter" HBox.hgrow="ALWAYS" />
-                            <Button onAction="#handleRegister" styleClass="btn, btn-outline" text="S'inscrire" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-                </children>
-            </VBox>
-        </children>
-    </VBox>
-</StackPane>
+</HBox>

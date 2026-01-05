@@ -1,66 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import java.lang.String?>
 <?import javafx.collections.FXCollections?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="16" styleClass="panel, dashboard-panel" stylesheets="@../css/styles.css"
+<VBox styleClass="standard-view" stylesheets="@../css/styles.css" spacing="20"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.hotel.controller.ChambresController">
-    
-    <HBox alignment="CENTER_LEFT" styleClass="topbar">
-        <children>
-            <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
-                <Label styleClass="topbar-brand" text="Hotel" />
-                <HBox alignment="CENTER_LEFT" maxWidth="360" minWidth="220" spacing="10" styleClass="search, search-wide">
-                    <Label text="🔍" />
-                    <TextField promptText="Search..." HBox.hgrow="ALWAYS" />
-                </HBox>
-            </HBox>
-            <HBox alignment="CENTER_RIGHT" spacing="12">
-                <Button styleClass="icon-btn" text="🔔" />
-                <Button styleClass="btn, btn-outline, btn-small" text="Déconnexion" />
-            </HBox>
-        </children>
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" styleClass="view-header" spacing="20">
+        <VBox>
+            <Label styleClass="view-title" text="Chambres" />
+            <Label styleClass="view-subtitle" text="État et disponibilité des chambres" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <ChoiceBox fx:id="filtreChoiceBox" prefWidth="150">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Tout" />
+                        <String fx:value="Disponible" />
+                        <String fx:value="Occupée" />
+                        <String fx:value="Maintenance" />
+                    </FXCollections>
+                </items>
+            </ChoiceBox>
+
+            <TextField fx:id="rechercheField" promptText="Numéro ou type..."
+                       styleClass="search-field" prefWidth="300" />
+
+            <Button onAction="#handleAjouterChambre" styleClass="btn-primary" text="+ Nouvelle Chambre" />
+        </HBox>
     </HBox>
 
-    <VBox spacing="12" styleClass="table-card">
-        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-header">
-            <VBox HBox.hgrow="ALWAYS">
-                <Label styleClass="title" text="Gestion des Chambres" />
-                <Label styleClass="muted" text="CRUD simplifié" />
-            </VBox>
-            <HBox spacing="8" styleClass="card-actions">
-                <TextField fx:id="rechercheField" promptText="Recherche" styleClass="input, slim" />
-                <ChoiceBox fx:id="filtreChoiceBox" prefWidth="120" styleClass="input, slim">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Filtrer" />
-                            <String fx:value="Disponible" />
-                            <String fx:value="Occupée" />
-                            <String fx:value="Maintenance" />
-                        </FXCollections>
-                    </items>
-                </ChoiceBox>
-                <Button fx:id="ajouterChambreButton" onAction="#handleAjouterChambre" styleClass="btn, btn-primary, btn-small" text="+ Ajouter Chambre" />
-            </HBox>
-        </HBox>
-        <TableView fx:id="roomsTable" prefHeight="400" styleClass="table-view">
+    <VBox styleClass="content-card" VBox.vgrow="ALWAYS">
+        <TableView fx:id="roomsTable" VBox.vgrow="ALWAYS">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
             <columns>
-                <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
-                <TableColumn fx:id="numeroColumn" prefWidth="100" text="Numéro" />
-                <TableColumn fx:id="typeColumn" prefWidth="100" text="Type" />
-                <TableColumn fx:id="prixColumn" prefWidth="100" text="Prix/Nuit" />
-                <TableColumn fx:id="statutColumn" prefWidth="120" text="Statut" />
-                <TableColumn fx:id="actionsColumn" prefWidth="120" text="Actions" />
+                <TableColumn fx:id="idColumn" maxWidth="80" minWidth="50" text="ID" style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="numeroColumn" maxWidth="100" text="Numéro" style="-fx-font-weight: bold;"/>
+                <TableColumn fx:id="typeColumn" text="Type" />
+                <TableColumn fx:id="prixColumn" text="Prix / Nuit" />
+                <TableColumn fx:id="statutColumn" text="Statut" style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="actionsColumn" maxWidth="160" minWidth="160" text="Actions" style="-fx-alignment: CENTER;"/>
             </columns>
         </TableView>
     </VBox>
+
 </VBox>

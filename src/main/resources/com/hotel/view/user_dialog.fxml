@@ -1,14 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox spacing="15" style="-fx-padding: 30; -fx-background-color: white;"
+      stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.UserDialogController">
 
-</AnchorPane>
+    <Label fx:id="titleLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;"
+           text="Nouvel Employé" />
+
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Nom d'utilisateur" />
+        <TextField fx:id="usernameField" promptText="Ex: reception" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Email" />
+        <TextField fx:id="emailField" promptText="Ex: contact@hotel.com" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Mot de passe" />
+        <PasswordField fx:id="passwordField" promptText="••••••••" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Rôle" />
+        <ChoiceBox fx:id="roleChoiceBox" maxWidth="Infinity">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Receptionniste" />
+                    <String fx:value="Admin" />
+                </FXCollections>
+            </items>
+        </ChoiceBox>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10 0 0 0;">
+        <Button onAction="#handleCancel" styleClass="btn, btn-outline" text="Annuler" />
+
+        <Button fx:id="okButton" defaultButton="true" onAction="#handleOk" styleClass="btn, btn-primary" text="Créer" />
+    </HBox>
+</VBox>

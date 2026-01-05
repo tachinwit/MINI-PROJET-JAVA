@@ -1,176 +1,188 @@
 package com.hotel.controller;
 
 import com.hotel.dao.DashboardDAO;
-import com.hotel.dao.ReservationDAO; // Import ajouté
-import com.hotel.model.Reservation;  // Import ajouté
+import com.hotel.dao.ReservationDAO;
+import com.hotel.model.Reservation;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;          // Import ajouté
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
+
 import java.io.IOException;
-import java.net.URL;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class DashboardController {
 
     @FXML private StackPane contentArea;
 
-    // Labels statistiques
     @FXML private Label lblTotalChambres;
     @FXML private Label lblChambresOccupees;
     @FXML private Label lblTauxOccupation;
     @FXML private Label lblRevenuTotal;
+    @FXML private Label hotelNameLabel;
 
-    // Graphique & Liste
     @FXML private AreaChart<String, Number> revenueChart;
     @FXML private VBox recentReservationsList;
+    @FXML private TextField searchField;
 
     private Parent dashboardView;
+    private List<Reservation> allRecentReservations;
 
     @FXML
     public void initialize() {
         if (!contentArea.getChildren().isEmpty()) {
             dashboardView = (Parent) contentArea.getChildren().get(0);
         }
+        refreshDashboard();
+        setupSearch();
+        loadHotelInfo();
+    }
+
+    private void refreshDashboard() {
         loadDashboardStats();
         setupRevenueChart();
-        loadRecentReservations(); // Appel de la méthode dynamique
+        loadRecentReservations();
+    }
+
+    // --- CORRECTION GRAPHIQUE (Historique Complet) ---
+    private void setupRevenueChart() {
+        if (revenueChart == null) return;
+
+        revenueChart.getData().clear();
+        revenueChart.setAnimated(true);
+
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Evolution Revenus");
+
+        DashboardDAO dao = new DashboardDAO();
+        // On appelle la nouvelle méthode qui récupère "12/25", "01/26", etc.
+        Map<String, Double> data = dao.getLast12MonthsRevenue();
+
+        if (data.isEmpty()) {
+            // Données fictives pour éviter le vide si la base est vide
+            series.getData().add(new XYChart.Data<>("Aucune donnée", 0));
+        } else {
+            for (Map.Entry<String, Double> entry : data.entrySet()) {
+                series.getData().add(new XYChart.Data<>(entry.getKey(), entry.getValue()));
+            }
+        }
+
+        revenueChart.getData().add(series);
     }
 
     private void loadDashboardStats() {
         DashboardDAO dao = new DashboardDAO();
-        int total = dao.getTotalRooms();
-        int occupied = dao.getOccupiedRooms();
-        double revenue = dao.getTotalRevenue();
-        double rate = (total > 0) ? ((double) occupied / total) * 100 : 0;
-
-        lblTotalChambres.setText(String.valueOf(total));
-        lblChambresOccupees.setText(String.valueOf(occupied));
-        lblTauxOccupation.setText(String.format("%.1f %%", rate));
-        lblRevenuTotal.setText(String.format("%.2f €", revenue));
-    }
-
-    private void setupRevenueChart() {
-        revenueChart.getData().clear();
-        XYChart.Series<String, Number> series = new XYChart.Series<>();
-        series.setName("Revenu Mensuel");
-        // Données factices pour l'exemple (à remplacer plus tard par SQL)
-        series.getData().add(new XYChart.Data<>("Jan", 12000));
-        series.getData().add(new XYChart.Data<>("Fév", 15000));
-        series.getData().add(new XYChart.Data<>("Mar", 11000));
-        series.getData().add(new XYChart.Data<>("Avr", 18000));
-        revenueChart.getData().add(series);
-    }
-
-    // --- C'est ici que ça change ---
-    private void loadRecentReservations() {
-        ReservationDAO reservationDAO = new ReservationDAO();
-        List<Reservation> recentList = reservationDAO.getRecentReservations();
-
-        // On vide la liste "en dur" du FXML pour mettre les vraies données
-        recentReservationsList.getChildren().clear();
-
-        if (recentList.isEmpty()) {
-            Label emptyLabel = new Label("Aucune réservation récente.");
-            emptyLabel.setStyle("-fx-text-fill: #6c7293; -fx-padding: 10;");
-            recentReservationsList.getChildren().add(emptyLabel);
-        } else {
-            for (Reservation res : recentList) {
-                recentReservationsList.getChildren().add(createReservationItem(res));
-            }
-        }
-    }
-
-    // Crée une ligne (HBox) pour chaque réservation
-    private HBox createReservationItem(Reservation res) {
-        HBox item = new HBox();
-        item.setAlignment(Pos.CENTER_LEFT);
-        item.getStyleClass().add("recent-item");
-        item.setSpacing(10);
-        item.setPadding(new Insets(10, 0, 10, 0));
-
-        // Cercle (Avatar)
-        Circle avatar = new Circle(20);
-        avatar.setFill(javafx.scene.paint.Color.web("#e2e8f0"));
-
-        // Colonne Nom + Chambre
-        VBox infoBox = new VBox(2);
-        HBox.setHgrow(infoBox, javafx.scene.layout.Priority.ALWAYS);
-
-        Label nameLabel = new Label(res.clientNameProperty().get());
-        nameLabel.setStyle("-fx-font-weight: bold;");
-
-        Label roomLabel = new Label("Chambre " + res.roomNumberProperty().get());
-        roomLabel.setStyle("-fx-text-fill: #6c7293; -fx-font-size: 12px;");
-
-        infoBox.getChildren().addAll(nameLabel, roomLabel);
-
-        // Colonne Date + Statut
-        VBox statusBox = new VBox(2);
-        statusBox.setAlignment(Pos.CENTER_RIGHT);
-
-        Label dateLabel = new Label(res.dateArriveeProperty().get().toString());
-        dateLabel.setStyle("-fx-text-fill: #6c7293; -fx-font-size: 11px;");
-
-        Label statusLabel = new Label(res.getStatut());
-        String color = switch (res.getStatut()) {
-            case "Confirmée" -> "#2ed573";
-            case "En attente" -> "#eab308";
-            case "Annulée" -> "#ff4757";
-            default -> "#6c7293";
-        };
-        statusLabel.setStyle("-fx-text-fill: " + color + "; -fx-font-size: 11px; -fx-font-weight: bold;");
-
-        statusBox.getChildren().addAll(dateLabel, statusLabel);
-
-        item.getChildren().addAll(avatar, infoBox, statusBox);
-        return item;
-    }
-
-    // --- Navigation ---
-
-    @FXML
-    public void showDashboard() {
-        if (dashboardView != null) {
-            contentArea.getChildren().clear();
-            contentArea.getChildren().add(dashboardView);
-            loadDashboardStats();
-            setupRevenueChart();
-            loadRecentReservations(); // Rafraîchir aussi la liste
-        }
-    }
-
-    @FXML public void showRooms() { loadView("/com/hotel/view/chambres.fxml"); }
-    @FXML public void showClients() { loadView("/com/hotel/view/clients.fxml"); }
-    @FXML public void showReservations() { loadView("/com/hotel/view/reservations.fxml"); }
-    @FXML public void showPayments() { loadView("/com/hotel/view/paiements.fxml"); }
-    @FXML public void showParametres() { loadView("/com/hotel/view/parametres.fxml"); }
-
-    private void loadView(String fxmlPath) {
         try {
-            URL url = getClass().getResource(fxmlPath);
-            if (url == null) {
-                System.err.println("ERREUR FXML : " + fxmlPath);
-                return;
-            }
-            Parent view = FXMLLoader.load(url);
-            contentArea.getChildren().clear();
-            contentArea.getChildren().add(view);
-        } catch (IOException e) {
+            int total = dao.getTotalRooms();
+            int occupied = dao.getOccupiedRooms();
+            double revenue = dao.getTotalRevenue();
+            double rate = (total > 0) ? ((double) occupied / total) * 100 : 0;
+
+            if (lblTotalChambres != null) lblTotalChambres.setText(String.valueOf(total));
+            if (lblChambresOccupees != null) lblChambresOccupees.setText(String.valueOf(occupied));
+            if (lblTauxOccupation != null) lblTauxOccupation.setText(String.format("%.0f %%", rate));
+            if (lblRevenuTotal != null) lblRevenuTotal.setText(String.format("%.0f €", revenue));
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    @FXML
-    public void handleLogout() throws IOException {
-        com.hotel.App.setRoot("view/login");
+    // --- RESTE DU CODE (Réservations, Navigation...) ---
+
+    private void loadRecentReservations() {
+        ReservationDAO reservationDAO = new ReservationDAO();
+        allRecentReservations = reservationDAO.getRecentReservations();
+        updateReservationList(allRecentReservations);
+    }
+
+    private void updateReservationList(List<Reservation> reservations) {
+        if (recentReservationsList == null) return;
+        recentReservationsList.getChildren().clear();
+
+        if (reservations == null || reservations.isEmpty()) {
+            recentReservationsList.getChildren().add(new Label("Aucune réservation."));
+            return;
+        }
+
+        for (Reservation res : reservations) {
+            recentReservationsList.getChildren().add(createReservationItem(res));
+        }
+    }
+
+    private HBox createReservationItem(Reservation res) {
+        HBox item = new HBox(15);
+        item.setAlignment(Pos.CENTER_LEFT);
+        item.setPadding(new Insets(10));
+        item.setStyle("-fx-border-color: #f1f5f9; -fx-border-width: 0 0 1 0;");
+
+        Circle avatar = new Circle(18, Color.web("#e2e8f0"));
+        String initialStr = (res.getClientName() != null && !res.getClientName().isEmpty()) ? res.getClientName().substring(0, 1) : "?";
+        StackPane icon = new StackPane(avatar, new Label(initialStr));
+
+        VBox info = new VBox(2);
+        info.getChildren().addAll(new Label(res.getClientName()), new Label("Chambre " + res.getRoomNumber()));
+
+        VBox meta = new VBox(2);
+        meta.setAlignment(Pos.CENTER_RIGHT);
+        Label status = new Label(res.getStatut());
+        String color = (res.getStatut() != null && res.getStatut().equals("Confirmée")) ? "#10b981" : "#f59e0b";
+        status.setStyle("-fx-font-weight: bold; -fx-text-fill: " + color);
+        meta.getChildren().addAll(new Label(res.getDateArrivee().toString()), status);
+
+        HBox.setHgrow(info, javafx.scene.layout.Priority.ALWAYS);
+        item.getChildren().addAll(icon, info, meta);
+        return item;
+    }
+
+    private void setupSearch() {
+        if (searchField != null) {
+            searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+                if (allRecentReservations == null) return;
+                String query = newVal.toLowerCase();
+                List<Reservation> filtered = allRecentReservations.stream()
+                        .filter(r -> (r.getClientName() != null && r.getClientName().toLowerCase().contains(query)))
+                        .collect(Collectors.toList());
+                updateReservationList(filtered);
+            });
+        }
+    }
+
+    private void loadHotelInfo() {
+        if (hotelNameLabel != null) {
+            try { hotelNameLabel.setText(new com.hotel.dao.ConfigDAO().getConfig().nom); } catch (Exception e) {}
+        }
+    }
+
+    @FXML public void showDashboard() { if (dashboardView != null) { contentArea.getChildren().setAll(dashboardView); refreshDashboard(); } }
+    @FXML public void showChambres() { loadView("/com/hotel/view/chambres.fxml"); }
+    @FXML public void showClients() { loadView("/com/hotel/view/clients.fxml"); }
+    @FXML public void showReservations() { loadView("/com/hotel/view/reservations.fxml"); }
+    @FXML public void showPaiements() { loadView("/com/hotel/view/paiements.fxml"); }
+    @FXML public void showParametres() { loadView("/com/hotel/view/parametres.fxml"); }
+    @FXML public void handleLogout() {
+        try {
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/com/hotel/view/login.fxml"))));
+            stage.setWidth(600); stage.setHeight(500); stage.centerOnScreen();
+        } catch (IOException e) { e.printStackTrace(); }
+    }
+
+    private void loadView(String fxml) {
+        try { contentArea.getChildren().setAll((Parent) FXMLLoader.load(getClass().getResource(fxml))); }
+        catch (IOException e) { e.printStackTrace(); }
     }
 }

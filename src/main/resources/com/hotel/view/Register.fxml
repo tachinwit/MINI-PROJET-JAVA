@@ -1,69 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Hyperlink?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.RegisterController">
+<StackPane styleClass="login-view" stylesheets="@../css/styles.css"
+           xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.hotel.controller.RegisterController">
 
-    <VBox alignment="CENTER" spacing="24" styleClass="login-panel">
-        <children>
-            <VBox alignment="CENTER" spacing="10" styleClass="panel-header">
-                <children>
-                    <Label alignment="CENTER" minHeight="42" minWidth="42">
-                        <graphic>
-                            <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                                <image>
-                                    <Image url="@../../../../images/logo.png" />
-                                </image>
-                            </ImageView>
-                        </graphic>
-                    </Label>
-                    <Label styleClass="panel-header" text="Créer un compte" />
-                </children>
+    <VBox styleClass="login-card" maxWidth="400" spacing="20" alignment="CENTER">
+
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Créer un compte" styleClass="login-title" />
+            <Label text="Rejoignez l'équipe de gestion" styleClass="login-subtitle" />
+        </VBox>
+
+        <Separator opacity="0.1" />
+
+        <VBox spacing="15" alignment="CENTER_LEFT">
+
+            <VBox spacing="5">
+                <Label text="NOM COMPLET" styleClass="input-label"/>
+                <HBox styleClass="input-box" alignment="CENTER_LEFT">
+                    <TextField fx:id="nameField" promptText="Ex: Jean Dupont" styleClass="transparent-input" HBox.hgrow="ALWAYS"/>
+                </HBox>
             </VBox>
 
-            <VBox maxWidth="460" minWidth="460" styleClass="form">
-                <children>
-                    <Label styleClass="field" text="Nom complet" />
-                    <HBox alignment="CENTER_LEFT" styleClass="input">
-                        <children>
-                            <Label style="-fx-font-size: 16px;" text="👤" />
-                            <TextField fx:id="nameField" promptText="Jean Dupont" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-
-                    <Label styleClass="field" text="Email" />
-                    <HBox alignment="CENTER_LEFT" styleClass="input">
-                        <children>
-                            <Label style="-fx-font-size: 16px;" text="✉" />
-                            <TextField fx:id="emailField" promptText="jean@example.com" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-
-                    <Label styleClass="field" text="Mot de passe" />
-                    <HBox alignment="CENTER_LEFT" styleClass="input">
-                        <children>
-                            <Label style="-fx-font-size: 16px;" text="🔒" />
-                            <PasswordField fx:id="passwordField" promptText="Minimum 6 caractères" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-
-                    <HBox spacing="12" style="-fx-padding: 20 0 0 0;">
-                        <children>
-                            <Button defaultButton="true" onAction="#handleRegister" styleClass="btn, btn-primary" text="S'inscrire" HBox.hgrow="ALWAYS" />
-                            <Button onAction="#handleBackToLogin" styleClass="btn, btn-outline" text="Annuler" HBox.hgrow="ALWAYS" />
-                        </children>
-                    </HBox>
-                </children>
+            <VBox spacing="5">
+                <Label text="ADRESSE EMAIL" styleClass="input-label"/>
+                <HBox styleClass="input-box" alignment="CENTER_LEFT">
+                    <TextField fx:id="emailField" promptText="email@hotel.com" styleClass="transparent-input" HBox.hgrow="ALWAYS"/>
+                </HBox>
             </VBox>
-        </children>
+
+            <VBox spacing="5">
+                <Label text="MOT DE PASSE" styleClass="input-label"/>
+                <HBox styleClass="input-box" alignment="CENTER_LEFT">
+                    <PasswordField fx:id="passwordField" promptText="Minimum 6 caractères" styleClass="transparent-input" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+            <Button text="VALIDER L'INSCRIPTION" onAction="#handleRegister"
+                    styleClass="btn-gold" maxWidth="Infinity" prefHeight="45"/>
+
+            <Hyperlink text="Retour à la connexion" onAction="#handleBackToLogin" styleClass="link-forgot"/>
+        </VBox>
+
     </VBox>
+
 </StackPane>

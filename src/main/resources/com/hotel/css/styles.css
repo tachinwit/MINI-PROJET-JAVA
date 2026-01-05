@@ -1,372 +1,379 @@
-/* =================================================================
-   1. VARIABLES DE THÈME (ROOT)
-   ================================================================= */
+/* =========================================
+   1. VARIABLES & GLOBALES
+   ========================================= */
 .root {
-    /* Couleurs principales basées sur votre thème Premium */
-    -bg-main: rgba(26, 36, 58, 0.92);        /* Bleu nuit (Topbar & Login background) */
-    -bg-panel: #e7e7ec;       /* Gris clair (Fond des pages Dashboard) */
-    -text-color: #ccd2e6;     /* Texte secondaire clair */
-    -text-strong: #f3f4f8;    /* Texte blanc pur */
-    -accent: #d9c993;         /* Doré (Boutons primaires & Logo) */
-    -accent-dark: #b4a574;    /* Doré foncé (Hover) */
-    -border-color: rgba(26, 36, 58, 0.92);   /* Bordures discrètes */
+    /* Palette de couleurs "Luxe & Moderne" */
+    -primary-dark: #1e2532;       /* Sidebar / Login BG */
+    -primary-card: #252f40;       /* Login Card */
+    -primary-gold: #e2cf98;       /* Accent / Boutons */
+    -primary-gold-hover: #d4b970; /* Hover Doré */
 
-    /* Couleurs de statut */
-    -status-success: #2ed573;
-    -status-danger: #ff4757;
-    -status-warning: #ffa502;
+    -bg-light: #f4f6f9;           /* Fond principal Dashboard */
+    -bg-white: #ffffff;           /* Cartes Dashboard */
 
+    -text-dark: #2d3748;          /* Titres principaux */
+    -text-gray: #a0aec0;          /* Sous-titres / Labels */
+    -text-white: #ffffff;
+
+    /* Couleurs sémantiques (Statistiques) */
+    -color-success: #10b981;
+    -color-warning: #f59e0b;
+    -color-info:    #3b82f6;
+
+    /* Configuration par défaut */
     -fx-font-family: 'Segoe UI', sans-serif;
-    -fx-font-size: 14px;
+    -fx-background-color: -bg-light;
 }
 
-/* =================================================================
-   2. AUTHENTIFICATION (LOGIN)
-   ================================================================= */
-/* =================================================================
-   STYLES DES CHAMPS DE TEXTE ET LABELS
-   ================================================================= */
-
-/* 1. Les Labels "Email" et "Password" */
-/* On cible les labels à l'intérieur du formulaire */
-.form .label {
-    -fx-text-fill: #dec286; /* Couleur Dorée (Accent) */
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-padding: 0 0 5 0; /* Un peu d'espace sous le texte */
+/* =========================================
+   2. LOGIN VIEW
+   ========================================= */
+.login-view {
+    -fx-background-color: -primary-dark;
 }
 
-/* 2. Les Champs de saisie (Text Field & Password Field) */
-.text-field {
-    /* Fond sombre transparent pour contraster avec le texte blanc */
-    -fx-background-color: rgba(15, 20, 35, 0.6);
-
-    /* Bordure subtile au repos */
-    -fx-border-color: rgba(222, 194, 134, 0.3); /* Doré très transparent */
-    -fx-border-width: 1px;
-    -fx-border-radius: 5;
-    -fx-background-radius: 5;
-
-    /* Couleur du texte qu'on tape */
-    -fx-text-fill: white;
-
-    /* Couleur du curseur qui clignote */
-    -fx-highlight-fill: #dec286; /* Sélection dorée */
-    -fx-display-caret: true;
-
-    -fx-padding: 10;
-    -fx-font-size: 14px;
-}
-
-/* 3. Effet quand on clique dans le champ (Focus) */
-.text-field:focused {
-    /* Le fond s'éclaircit légèrement */
-    -fx-background-color: rgba(15, 20, 35, 0.8);
-
-    /* La bordure devient dorée et brillante */
-    -fx-border-color: #dec286;
-    -fx-border-width: 1.5px;
-
-    /* Une lueur dorée externe (Glow effect) */
-    -fx-effect: dropshadow(three-pass-box, rgba(222, 194, 134, 0.4), 10, 0, 0, 0);
-}
-
-/* Si tu veux changer la couleur du "placeholder" (texte gris par défaut) */
-.text-field {
-    -fx-prompt-text-fill: derive(gray, -30%);
-}
-.login-panel {
-    -fx-alignment: center;
-    /* CHANGEMENT 1 : Dégradé diagonal (to bottom right) */
-    /* On part d'un bleu plus clair/gris vers un bleu très sombre presque noir */
-    -fx-background-color: linear-gradient(to bottom right, #2D3B55, #0F1423);
-}
-
-.panel-header {
-    -fx-alignment: center;
-    -fx-text-fill: white; /* ou -text-strong si défini */
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    /* OPTIONNEL : Une petite ombre portée sur le texte pour le faire ressortir */
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 2);
-}
-
-.form {
-    /* CHANGEMENT 2 : Le fond du formulaire n'est plus plat */
-    /* Un léger dégradé vertical donne l'impression d'une surface bombée ou éclairée par le haut */
-    -fx-background-color: linear-gradient(to bottom, rgba(40, 50, 80, 0.95), rgba(20, 30, 60, 0.98));
-
-    /* Bordure plus subtile */
-    -fx-border-color: rgba(255, 255, 255, 0.1);
-    -fx-border-width: 1px;
-
-    -fx-border-radius: 16;
-    -fx-background-radius: 16;
+.login-card {
+    -fx-background-color: -primary-card;
+    -fx-background-radius: 20; /* Plus arrondi pour la modernité */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 30, 0, 0, 10);
     -fx-padding: 40;
-
-    /* Ombre portée plus diffuse et plus sombre pour bien détacher la boite du fond */
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 30, 0, 0, 15);
-}
-/* =================================================================
-   3. STRUCTURE DASHBOARD & SIDEBAR
-   ================================================================= */
-.dashboard-panel {
-    -fx-background-color: -bg-panel;
 }
 
-.sidebar {
-    -fx-background-color: rgba(26, 36, 58, 0.92);
-    -fx-padding: 0;
-    -fx-border-color: rgba(26, 36, 58, 0.92);
-    -fx-border-width: 0 1 0 0;
-}
-
-.brand-text {
-    -fx-text-fill: white;
+.logo-text {
+    -fx-text-fill: -primary-gold;
+    -fx-font-family: 'Segoe UI', serif; /* Une touche plus élégante pour le logo */
     -fx-font-weight: bold;
-    -fx-font-size: 18px;
 }
 
-.nav-btn {
-    -fx-background-color: transparent;
-    -fx-text-fill: #94A3B8;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 12 20;
+.login-subtitle {
+    -fx-text-fill: -text-gray;
     -fx-font-size: 14px;
+}
+
+/* Champs de saisie */
+.input-label {
+    -fx-text-fill: -text-gray;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+.input-box {
+    -fx-background-color: #2d3748;
     -fx-background-radius: 8;
+    -fx-border-color: #4a5568;
+    -fx-border-width: 1;
+    -fx-padding: 5 10;
+    -fx-transition: all 0.3s;
+}
+/* AJUSTEMENT DE LA CARTE */
+.login-card {
+    -fx-background-color: -primary-card;
+    -fx-background-radius: 20;
+    /* Ombre ajustée pour la nouvelle taille */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 40, 0, 0, 15);
+    /* Padding interne plus grand pour aérer */
+    -fx-padding: 50;
+}
+
+/* TEXTES */
+.logo-text {
+    -fx-text-fill: -primary-gold;
+    -fx-font-size: 32px; /* Un peu plus gros */
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.login-subtitle {
+    -fx-text-fill: -text-gray;
+    -fx-font-size: 15px;
+}
+
+/* CHAMPS */
+.input-box {
+    -fx-background-color: #2d3748;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-padding: 0 15; /* Padding horizontal dans le champ */
+    -fx-transition: all 0.3s;
+}
+
+.transparent-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: -text-placeholder;
+    -fx-font-size: 14px; /* Texte de saisie plus lisible */
+    -fx-padding: 10 0;
+}
+.transparent-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 8 0;
+}
+
+/* Liens */
+.link-forgot {
+    -fx-text-fill: -text-gray;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+.link-forgot:hover {
+    -fx-text-fill: -primary-gold;
     -fx-cursor: hand;
 }
 
-.nav-btn:hover {
+/* =========================================
+   3. DASHBOARD & SIDEBAR
+   ========================================= */
+.sidebar {
+    -fx-background-color: -primary-dark;
+    -fx-padding: 20 0;
+}
+
+.sidebar-title {
+    -fx-padding: 20 0 40 30;
+}
+
+/* Boutons du menu */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 30;
+    -fx-cursor: hand;
+    -fx-border-width: 0 0 0 4; /* Bordure gauche pour l'état actif */
+    -fx-border-color: transparent;
+}
+
+.menu-button:hover {
     -fx-background-color: rgba(255, 255, 255, 0.05);
     -fx-text-fill: white;
+    -fx-border-color: -primary-gold;
 }
 
-.nav-btn.active {
-    -fx-background-color: rgba(26, 36, 58, 0.97);
-    -fx-text-fill: white;
+/* Zone principale */
+.content-area {
+    -fx-background-color: -bg-light;
+    -fx-padding: 30;
+}
+
+.top-bar {
+    -fx-background-color: -bg-white;
+    -fx-padding: 15 30;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 10, 0, 0, 5);
+}
+
+.page-title {
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
+    -fx-text-fill: -text-dark;
 }
 
-/* =================================================================
-   4. TOPBAR & RECHERCHE
-   ================================================================= */
-.topbar {
-    -fx-background-color: -bg-main;
-    -fx-padding: 16 24;
-    -fx-alignment: center-left;
-}
-
-.topbar-brand {
-    -fx-text-fill: -text-strong;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-}
-
-.search {
-    -fx-background-color: rgba(255, 255, 255, 0.1);
-    -fx-background-radius: 8;
-    -fx-padding: 8 12;
-}
-
-.search .text-field {
-    -fx-background-color: transparent;
-    -fx-text-fill: -text-strong;
-    -fx-prompt-text-fill: #6c7293;
-}
-
-/* =================================================================
-   5. COMPOSANTS CRUD (CARTES, TABLES, INPUTS)
-   ================================================================= */
-.table-card {
-    -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-padding: 20;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
-}
-
-.title {
-    -fx-text-fill: #1f2643;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-}
-
-/* Tableaux modernes */
-.table-view {
-    -fx-background-color: white;
-    -fx-border-color: #e0e0e0;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-}
-
-.table-view .column-header-background {
-    -fx-background-color: #f5f5f5;
-}
-
-.table-view .table-row-cell:selected {
-    -fx-background-color: -accent;
-    -fx-text-fill: #1f2643;
-}
-
-/* Inputs élégants (utilisés dans les formulaires de création) */
-.input.slim {
-    -fx-padding: 8 12;
-    -fx-background-color: #f5f5f5;
-    -fx-border-color: #e0e0e0;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-}
-
-.input.slim .text-field {
-    -fx-background-color: transparent;
-    -fx-text-fill: #1f2643;
-}
-
-/* =================================================================
-   6. BOUTONS
-   ================================================================= */
-.btn {
-    -fx-cursor: hand;
-    -fx-background-radius: 8;
-    -fx-padding: 10 20;
-    -fx-font-weight: bold;
-}
-
-.btn-primary {
-    -fx-background-color: -accent;
-    -fx-text-fill: #1f2643;
-}
-
-.btn-primary:hover {
-    -fx-background-color: -accent-dark;
-}
-
-.btn-outline {
-    -fx-background-color: transparent;
-    -fx-border-color: -border-color;
-    -fx-text-fill: -text-color;
-}
-
-.logout-btn {
-    -fx-text-fill: #ff4757;
-}
-
-/* --- Onglets (Tabs pour Paramètres) --- */
-.tab {
-    -fx-background-color: #f5f5f5;
-    -fx-padding: 10 20;
-    -fx-text-fill: #6c7293;
-    -fx-cursor: hand;
-    -fx-background-radius: 6;
-}
-
-.tab.active {
-    -fx-background-color: -accent;
-    -fx-text-fill: #1f2643;
-    -fx-font-weight: bold;
-}
-
-/* Styles pour les cartes du Dashboard amélioré */
+/* Cartes (Stats, Charts) */
 .card {
-    /* ... Vos styles .card existants doivent être ici ... */
-    -fx-padding: 20px; /* Augmenter un peu le padding */
+    -fx-background-color: -bg-white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
+    -fx-padding: 20;
 }
 
-.card-blue .card-icon-container { -fx-background-color: #3b82f6; }
-.card-orange .card-icon-container { -fx-background-color: #f97316; }
-.card-green .card-icon-container { -fx-background-color: #22c55e; }
-.card-red .card-icon-container { -fx-background-color: #ef4444; }
-
-.card-icon-container {
-    -fx-background-radius: 50%;
-    -fx-min-width: 50px;
-    -fx-min-height: 50px;
-    -fx-max-width: 50px;
-    -fx-max-height: 50px;
-    -fx-alignment: center;
+.stat-card {
+    -fx-background-color: -bg-white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-padding: 20;
+    -fx-alignment: CENTER_LEFT;
 }
 
-/* Style pour la liste des réservations récentes */
-.recent-item {
-    -fx-padding: 10px 0;
-    -fx-border-color: transparent transparent #f1f5f9 transparent;
-    -fx-border-width: 1px;
+.stat-label {
+    -fx-text-fill: -text-gray;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
-/* Style pour le graphique */
-.chart-plot-background {
-    -fx-background-color: transparent;
-}
-.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
-    -fx-stroke: #e2e8f0;
-}
-.default-color0.chart-series-area-line { -fx-stroke: #3b82f6; }
-.default-color0.chart-series-area-fill { -fx-fill: rgba(59, 130, 246, 0.2); }
-/* --- Barre Supérieure Dark --- */
-.topbar-dark {
-    -fx-background-color: #1e293b; /* Bleu nuit foncé */
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
-    -fx-padding: 15 25;
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-dark;
 }
 
-/* Titre "Hotel" */
-.topbar-title-dark {
-    -fx-text-fill: white;
+/* Variantes de couleurs pour les stats */
+.text-warning { -fx-text-fill: -color-warning; }
+.text-info    { -fx-text-fill: -color-info; }
+.text-success { -fx-text-fill: -color-success; }
+
+/* Titres de sections */
+.section-title {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
+    -fx-text-fill: -text-dark;
+    -fx-padding: 0 0 10 0;
 }
 
-/* --- Barre de Recherche --- */
-.search-bar-dark {
-    -fx-background-color: #334155; /* Gris bleu plus clair que le fond */
-    -fx-background-radius: 5;
-    -fx-border-color: #475569;
-    -fx-border-radius: 5;
-    -fx-padding: 5 10;
-    -fx-min-width: 250px;
-}
-
-.search-field-dark {
-    -fx-background-color: transparent;
-    -fx-text-fill: white;
-    -fx-prompt-text-fill: #94a3b8;
-    -fx-padding: 0;
-}
-
-/* Enlève le focus bleu par défaut de JavaFX sur le champ texte */
-.search-field-dark:focused {
-    -fx-background-color: transparent;
-}
-
-/* --- Boutons de Droite --- */
-
-/* Bouton Cloche (Carré blanc) */
-.icon-btn-white {
-    -fx-background-color: white;
-    -fx-background-radius: 4;
-    -fx-min-width: 35px;
-    -fx-min-height: 35px;
-    -fx-padding: 0;
+/* Boutons Génériques */
+.btn-gold {
+    -fx-background-color: -primary-gold;
+    -fx-text-fill: -primary-dark;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+.btn-gold:hover {
+    -fx-background-color: -primary-gold-hover;
+    -fx-effect: dropshadow(three-pass-box, rgba(226, 207, 152, 0.4), 10, 0, 0, 0);
+}
+/* =========================================
+   MODELE 2 : LIGHT & SPLIT DESIGN
+   ========================================= */
+
+.root {
+    /* Nouvelle palette "Business Modern" */
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -primary-accent: #4f46e5;     /* Indigo vibrant */
+    -primary-accent-hover: #4338ca;
+    -bg-app: #f3f4f6;             /* Gris très clair pour le fond de page */
+    -text-main: #111827;
+    -text-muted: #6b7280;
 }
 
-.icon-btn-white:hover {
-    -fx-background-color: #f1f5f9;
+/* FOND DE LA FENETRE */
+.login-view {
+    -fx-background-color: -bg-app;
+    /* Optionnel : Une image de fond floue ou un motif subtil ici */
 }
 
-/* Bouton Déconnexion (Sombre avec bordure) */
-.btn-logout-dark {
-    -fx-background-color: #1e293b; /* Même que le fond */
-    -fx-border-color: #334155;
-    -fx-border-radius: 4;
+/* LA GRANDE CARTE SCINDEE */
+.login-card-split {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 30, 0, 0, 10);
+    /* Pas de padding global, on gère par coté */
+}
+
+/* COTE GAUCHE : BRANDING (Dégradé) */
+.brand-side {
+    -fx-background-color: linear-gradient(to bottom right, #4f46e5, #818cf8);
+    -fx-background-radius: 20 0 0 20; /* Arrondi seulement à gauche */
+    -fx-padding: 40;
+    -fx-alignment: CENTER;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.brand-tagline {
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-font-size: 16px;
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+}
+
+/* COTE DROIT : FORMULAIRE */
+.form-side {
+    -fx-background-color: white;
+    -fx-background-radius: 0 20 20 0; /* Arrondi seulement à droite */
+    -fx-padding: 50;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.form-title {
+    -fx-text-fill: -text-main;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 20 0;
+}
+
+/* CHAMPS INPUT (Style "Outline" léger) */
+.input-group {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+}
+
+
+.clean-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-main;
+    -fx-prompt-text-fill: #9ca3af;
+    -fx-padding: 5 0;
+}
+
+/* BOUTON MODERNE */
+.btn-indigo {
+    -fx-background-color: -primary-accent;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
     -fx-cursor: hand;
-    -fx-padding: 8 15;
+    -fx-padding: 12 20;
+}
+.btn-indigo:hover {
+    -fx-background-color: -primary-accent-hover;
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 70, 229, 0.3), 10, 0, 0, 4);
 }
 
-.btn-logout-dark:hover {
-    -fx-background-color: #334155;
-    -fx-border-color: #475569;
+.link-blue {
+    -fx-text-fill: -primary-accent;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
 }
+/* =========================================
+   MODELE 3 : SIDE PANEL (Volet Latéral)
+   ========================================= */
+
+/* 1. Zone Visuelle (Gauche) */
+.login-hero {
+    /* Un dégradé sombre et luxueux */
+    -fx-background-color: linear-gradient(to bottom right, #1e2532, #0f1219);
+    -fx-alignment: CENTER;
+}
+
+/* 2. Zone Formulaire (Droite) */
+.login-sidebar {
+    -fx-background-color: #1e2532; /* Même bleu que vos cartes, mais en plein écran */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 50, 0, -10, 0); /* Ombre portée vers la gauche */
+    -fx-padding: 40;
+}
+
+/* Titres spécifiques */
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #a0aec0;
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Lien discret */
+.link-small {
+    -fx-text-fill: #e2cf98;
+    -fx-font-size: 11px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-underline: false;
+}
+.link-small:hover {
+    -fx-underline: true;
+}
+
+/* Les Inputs et Boutons réutilisent vos classes existantes (.input-box, .btn-gold)
+   mais s'intègrent parfaitement ici car les couleurs sont cohérentes. */

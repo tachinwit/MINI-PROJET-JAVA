@@ -10,21 +10,21 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.util.Callback;
-
+import javafx.geometry.Pos;
 import java.io.IOException;
 
 public class ChambresController {
 
     @FXML private TableView<Room> roomsTable;
+    @FXML private TableColumn<Room, Integer> idColumn;
     @FXML private TableColumn<Room, String> numeroColumn;
     @FXML private TableColumn<Room, String> typeColumn;
     @FXML private TableColumn<Room, Double> prixColumn;
     @FXML private TableColumn<Room, String> statutColumn;
-    @FXML private TableColumn<Room, Void> actionsColumn; // Colonne pour les boutons
+    @FXML private TableColumn<Room, Void> actionsColumn;
 
     @FXML private TextField rechercheField;
     @FXML private ChoiceBox<String> filtreChoiceBox;
@@ -36,93 +36,121 @@ public class ChambresController {
     public void initialize() {
         roomDAO = new RoomDAO();
 
-        // Configuration des colonnes de données
+        // 1. Configuration des colonnes
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         numeroColumn.setCellValueFactory(new PropertyValueFactory<>("numero"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         prixColumn.setCellValueFactory(new PropertyValueFactory<>("prix"));
         statutColumn.setCellValueFactory(new PropertyValueFactory<>("etat"));
-
-        // --- Configuration de la colonne ACTIONS (Boutons) ---
-        actionsColumn.setCellFactory(new Callback<>() {
+        statutColumn.setCellFactory(column -> new TableCell<>() {
             @Override
-            public TableCell<Room, Void> call(TableColumn<Room, Void> param) {
-                return new TableCell<>() {
-                    private final Button editBtn = new Button("Modifier");
-                    private final Button deleteBtn = new Button("Supprimer");
-                    private final HBox pane = new HBox(10, editBtn, deleteBtn);
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll("status-success", "status-warning", "status-danger", "status-badge");
+                setGraphic(null);
+                setText(null);
 
-                    {
-                        // Styles CSS (optionnel pour faire joli)
-                        editBtn.setStyle("-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px;");
-                        deleteBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px;");
+                if (!empty && item != null) {
+                    Label badge = new Label(item);
+                    badge.getStyleClass().add("status-badge");
 
-                        // Clic sur Modifier
-                        editBtn.setOnAction(event -> {
-                            Room room = getTableView().getItems().get(getIndex());
-                            handleModifierChambre(room);
-                        });
-
-                        // Clic sur Supprimer
-                        deleteBtn.setOnAction(event -> {
-                            Room room = getTableView().getItems().get(getIndex());
-                            handleSupprimerChambre(room);
-                        });
+                    if (item.equalsIgnoreCase("Disponible")) {
+                        badge.getStyleClass().add("status-success");
+                    } else if (item.equalsIgnoreCase("Occupée")) {
+                        badge.getStyleClass().add("status-warning");
+                    } else {
+                        badge.getStyleClass().add("status-danger");
                     }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty) {
-                            setGraphic(null);
-                        } else {
-                            setGraphic(pane);
-                        }
-                    }
-                };
+                    setGraphic(badge);
+                    setAlignment(Pos.CENTER);
+                }
             }
         });
 
+        // 3. Colonne Actions (Style identique à ClientsController)
+        setupActionsColumn();
+
+        // 4. Initialisation Filtres & Recherche
+        if (filtreChoiceBox != null) {
+            filtreChoiceBox.getSelectionModel().selectFirst();
+            filtreChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> applyFilters());
+        }
+        if (rechercheField != null) {
+            rechercheField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
+        }
+
         refreshTable();
-        setupSearchFilter();
     }
 
-    // --- Méthode pour rafraîchir le tableau ---
+    private void setupActionsColumn() {
+        actionsColumn.setCellFactory(param -> new TableCell<>() {
+            // Création des boutons
+            private final Button editBtn = new Button("Éditer");
+            private final Button deleteBtn = new Button("Supprimer");
+
+            // HBox avec espacement de 10px pour "étaler" les boutons comme sur ta capture
+            private final HBox pane = new HBox(10, editBtn, deleteBtn);
+
+            {
+                pane.setAlignment(Pos.CENTER); // Centrer les boutons dans la colonne
+
+                // --- STYLE EXACT DE CLIENTS CONTROLLER ---
+                editBtn.setStyle("-fx-background-color: #d9c993; -fx-text-fill: white; -fx-font-size: 11px; -fx-cursor: hand;");
+                deleteBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-cursor: hand;");
+
+                // Actions
+                editBtn.setOnAction(event -> {
+                    Room room = getTableView().getItems().get(getIndex());
+                    handleModifierChambre(room);
+                });
+
+                deleteBtn.setOnAction(event -> {
+                    Room room = getTableView().getItems().get(getIndex());
+                    handleSupprimerChambre(room);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : pane);
+            }
+        });
+    }
+
     private void refreshTable() {
         roomList = roomDAO.getAllRooms();
-        roomsTable.setItems(roomList);
-        setupSearchFilter(); // Réappliquer le filtre après rechargement
+        applyFilters();
     }
 
-    // --- Gestion de la recherche ---
-    private void setupSearchFilter() {
+    private void applyFilters() {
+        if (roomList == null) return;
         FilteredList<Room> filteredData = new FilteredList<>(roomList, b -> true);
-        rechercheField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredData.setPredicate(room -> {
-                if (newValue == null || newValue.isEmpty()) return true;
-                String lowerCaseFilter = newValue.toLowerCase();
-                return room.getNumero().toLowerCase().contains(lowerCaseFilter) ||
-                        room.getType().toLowerCase().contains(lowerCaseFilter);
-            });
+
+        filteredData.setPredicate(room -> {
+            String searchText = (rechercheField != null && rechercheField.getText() != null)
+                    ? rechercheField.getText().toLowerCase() : "";
+
+            boolean matchText = room.getNumero().toLowerCase().contains(searchText) ||
+                    room.getType().toLowerCase().contains(searchText);
+
+            String statusFilter = (filtreChoiceBox != null) ? filtreChoiceBox.getValue() : "Tout";
+            boolean matchStatus = true;
+            if (statusFilter != null && !statusFilter.equals("Tout") && !statusFilter.equals("Filtrer")) {
+                matchStatus = room.getEtat().equalsIgnoreCase(statusFilter);
+            }
+            return matchText && matchStatus;
         });
         roomsTable.setItems(filteredData);
     }
 
-    // --- Action : Ajouter une chambre ---
-    @FXML
-    private void handleAjouterChambre() {
-        showRoomDialog(null);
-    }
+    @FXML private void handleAjouterChambre() { showRoomDialog(null); }
+    private void handleModifierChambre(Room room) { showRoomDialog(room); }
 
-    // --- Action : Modifier une chambre ---
-    private void handleModifierChambre(Room room) {
-        showRoomDialog(room);
-    }
-
-    // --- Méthode générique pour ouvrir le dialogue (Ajout ou Modif) ---
     private void showRoomDialog(Room roomToEdit) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/hotel/view/room_dialog.fxml"));
-            VBox page = loader.load();
+            Region page = loader.load();
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle(roomToEdit == null ? "Ajouter Chambre" : "Modifier Chambre");
@@ -132,31 +160,17 @@ public class ChambresController {
 
             RoomDialogController controller = loader.getController();
             controller.setDialogStage(dialogStage);
-            controller.setRoom(roomToEdit); // Pré-remplit si modification
+            controller.setRoom(roomToEdit);
 
             dialogStage.showAndWait();
 
             if (controller.isOkClicked()) {
+                Room result = controller.getRoom();
                 if (roomToEdit == null) {
-                    roomDAO.addRoom(controller.getRoom());
+                    roomDAO.addRoom(result);
                 } else {
-                    // Pour la modification, on récupère les nouvelles infos mais on garde l'ID original
-                    Room updatedRoom = controller.getRoom();
-                    // Note: Assurez-vous que RoomDialogController met à jour l'objet existant ou que l'on gère l'ID
-                    // Ici, RoomDialogController crée un "new Room()", donc il faut transférer l'ID si c'est une update
-                    // Mais le plus simple est de modifier RoomDialogController pour qu'il modifie l'objet existant.
-                    // Pour l'instant, supposons que getRoom renvoie un objet avec les nouvelles valeurs.
-                    // Important: Il faut récupérer l'ID de la chambre qu'on modifie !
-                    Room newValues = controller.getRoom();
-                    // On recrée un objet Room avec l'ID d'origine pour que l'update SQL fonctionne
-                    Room roomWithId = new Room(
-                            roomToEdit.getId(),
-                            newValues.getNumero(),
-                            newValues.getType(),
-                            newValues.getPrix(),
-                            newValues.getEtat()
-                    );
-                    roomDAO.updateRoom(roomWithId);
+                    Room update = new Room(roomToEdit.getId(), result.getNumero(), result.getType(), result.getPrix(), result.getEtat());
+                    roomDAO.updateRoom(update);
                 }
                 refreshTable();
             }
@@ -165,14 +179,9 @@ public class ChambresController {
         }
     }
 
-    // --- Action : Supprimer une chambre ---
     private void handleSupprimerChambre(Room room) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmation");
-        alert.setHeaderText("Supprimer la chambre " + room.getNumero() + " ?");
-        alert.setContentText("Cette action est irréversible.");
-
-        if (alert.showAndWait().get() == ButtonType.OK) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Supprimer la chambre " + room.getNumero() + " ?", ButtonType.YES, ButtonType.NO);
+        if (alert.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
             roomDAO.deleteRoom(room.getId());
             refreshTable();
         }

@@ -1,77 +1,193 @@
 package com.hotel.controller;
 
-import com.hotel.dao.UserDAO;
-import com.hotel.model.User;
-import javafx.event.ActionEvent;
+import com.hotel.dao.ReservationDAO;
+import com.hotel.dao.RoomDAO;
+import com.hotel.model.Reservation;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
 import java.io.IOException;
+import java.time.LocalDate;
 
-public class RegisterController {
+public class ReservationsController {
 
-    @FXML private TextField nameField;
-    @FXML private TextField emailField;
-    @FXML private PasswordField passwordField;
+    @FXML private DatePicker dateArriveePicker;
+    @FXML private DatePicker dateDepartPicker;
+    @FXML private TextField rechercheClientField;
+    @FXML private TableView<Reservation> reservationsTable;
 
-    private final UserDAO userDAO = new UserDAO();
+    @FXML private TableColumn<Reservation, Integer> idColumn;
+    @FXML private TableColumn<Reservation, String> clientColumn;
+    @FXML private TableColumn<Reservation, String> chambreColumn;
+    @FXML private TableColumn<Reservation, LocalDate> arriveeColumn;
+    @FXML private TableColumn<Reservation, LocalDate> departColumn;
+    @FXML private TableColumn<Reservation, String> statutColumn;
+    @FXML private TableColumn<Reservation, Void> actionsColumn;
+
+    private ReservationDAO reservationDAO;
+    private ObservableList<Reservation> reservationList;
+    private FilteredList<Reservation> filteredData;
 
     @FXML
-    private void handleRegister(ActionEvent event) {
-        String name = nameField.getText();
-        String email = emailField.getText();
-        String password = passwordField.getText();
+    public void initialize() {
+        reservationDAO = new ReservationDAO();
 
-        if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Attention", "Veuillez remplir tous les champs.");
-            return;
-        }
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        clientColumn.setCellValueFactory(new PropertyValueFactory<>("clientName"));
+        chambreColumn.setCellValueFactory(new PropertyValueFactory<>("roomNumber"));
+        arriveeColumn.setCellValueFactory(new PropertyValueFactory<>("dateArrivee"));
+        departColumn.setCellValueFactory(new PropertyValueFactory<>("dateDepart"));
+        statutColumn.setCellValueFactory(new PropertyValueFactory<>("statut"));
 
-        // Création de l'utilisateur (Par défaut Admin pour ce projet)
-        // Note: On stocke l'email comme username
-        User newUser = new User(0, email, "Admin");
-        // Si votre modèle User demande le mot de passe dans le constructeur, adaptez la ligne ci-dessus
-        // Sinon, on suppose que UserDAO gère le mot de passe passé à part ou via un setter,
-        // mais pour simplifier ici, modifions l'appel DAO :
-
-        // On crée un objet temporaire pour passer les infos (adaptez selon votre classe User exact)
-        // Ici je triche un peu pour passer les infos au DAO créé à l'étape 1
-        User userToSave = new User(0, email, "Admin");
-        // Hack: on passe le password via une méthode ou directement au DAO si le modèle User ne l'a pas
-        // Pour faire simple avec votre structure actuelle, modifions l'appel DAO :
-
-        if (registerUserDirectly(email, password, "Admin")) {
-            showAlert(Alert.AlertType.INFORMATION, "Succès", "Compte créé ! Veuillez vous connecter.");
-            handleBackToLogin(event);
-        } else {
-            showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de créer le compte (Email déjà pris ?).");
-        }
+        setupActionsColumn();
+        loadReservations();
+        setupFilters();
     }
 
-    // Méthode helper locale pour correspondre à votre DAO
-    private boolean registerUserDirectly(String email, String password, String role) {
-        // Cette logique devrait être dans le DAO, mais pour s'adapter à votre code:
-        // On utilise le UserDAO modifié à l'étape 1
-        return userDAO.register(new com.hotel.model.User(0, email, role) {
-            @Override public String getPassword() { return password; } // Astuce si le modèle n'a pas getPassword
+    private void loadReservations() {
+        reservationList = reservationDAO.getAllReservations();
+
+        filteredData = new FilteredList<>(reservationList, b -> true);
+        SortedList<Reservation> sortedData = new SortedList<>(filteredData);
+        sortedData.comparatorProperty().bind(reservationsTable.comparatorProperty());
+
+        reservationsTable.setItems(sortedData);
+    }
+
+    private void setupFilters() {
+        rechercheClientField.textProperty().addListener((obs, old, newVal) -> applyFilters());
+        dateArriveePicker.valueProperty().addListener((obs, old, newVal) -> applyFilters());
+        dateDepartPicker.valueProperty().addListener((obs, old, newVal) -> applyFilters());
+    }
+
+    private void applyFilters() {
+        filteredData.setPredicate(res -> {
+            String filterText = rechercheClientField.getText();
+            boolean matchClient = (filterText == null || filterText.isEmpty()) ||
+                    (res.getClientName() != null && res.getClientName().toLowerCase().contains(filterText.toLowerCase()));
+
+            boolean matchArrivee = (dateArriveePicker.getValue() == null) ||
+                    !res.getDateArrivee().isBefore(dateArriveePicker.getValue());
+
+            boolean matchDepart = (dateDepartPicker.getValue() == null) ||
+                    !res.getDateDepart().isAfter(dateDepartPicker.getValue());
+
+            return matchClient && matchArrivee && matchDepart;
+        });
+    }
+
+    private void setupActionsColumn() {
+        actionsColumn.setCellFactory(param -> new TableCell<>() {
+            private final Button editBtn = new Button("Modifier");
+            private final Button deleteBtn = new Button("Supprimer");
+            private final HBox pane = new HBox(10, editBtn, deleteBtn);
+
+            {
+                // Styles
+                editBtn.setStyle("-fx-background-color: #d9c993; -fx-text-fill: white; -fx-cursor: hand;");
+                deleteBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-cursor: hand;");
+
+                // Actions
+                editBtn.setOnAction(event -> {
+                    Reservation res = getTableView().getItems().get(getIndex());
+                    handleModifierReservation(res);
+                });
+
+                deleteBtn.setOnAction(event -> {
+                    Reservation res = getTableView().getItems().get(getIndex());
+                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Supprimer la réservation ?", ButtonType.YES, ButtonType.NO);
+                    if (alert.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
+                        reservationDAO.deleteReservation(res.getId());
+                        loadReservations();
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : pane);
+            }
         });
     }
 
     @FXML
-    private void handleBackToLogin(ActionEvent event) {
+    public void handleNouvelleReservation() {
+        showReservationDialog(null);
+    }
+
+    private void handleModifierReservation(Reservation reservation) {
+        showReservationDialog(reservation);
+    }
+
+    // Méthode unique pour ouvrir le dialogue (Ajout ou Modif)
+    private void showReservationDialog(Reservation resToEdit) {
         try {
-            com.hotel.App.setRoot("view/login");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/hotel/view/reservation_dialog.fxml"));
+            Region page = loader.load();
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle(resToEdit == null ? "Nouvelle Réservation" : "Modifier Réservation");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(reservationsTable.getScene().getWindow());
+            dialogStage.setScene(new Scene(page));
+
+            ReservationDialogController controller = loader.getController();
+            controller.setDialogStage(dialogStage);
+            controller.setReservation(resToEdit); // Passe la réservation (ou null)
+
+            dialogStage.showAndWait();
+
+            if (controller.isOkClicked()) {
+                Reservation result = controller.getReservation();
+
+                // ID à exclure de la vérif de dispo (0 si ajout, ID réel si modif)
+                int excludeId = (resToEdit == null) ? 0 : resToEdit.getId();
+
+                // 1. Vérification disponibilité
+                if (reservationDAO.isRoomAvailable(result.getRoomId(), result.getDateArrivee(), result.getDateDepart(), excludeId)) {
+
+                    if (resToEdit == null) {
+                        // AJOUT
+                        reservationDAO.addReservation(result);
+                    } else {
+                        // MODIFICATION
+                        reservationDAO.updateReservation(result);
+                    }
+
+                    // Mise à jour statut chambre SI c'est pour aujourd'hui
+                    if (result.getDateArrivee().equals(LocalDate.now())) {
+                        RoomDAO roomDAO = new RoomDAO();
+                        // Si le statut est "Annulée" ou "Terminée", on libère la chambre
+                        if (result.getStatut().equals("Annulée") || result.getStatut().equals("Terminée")) {
+                            roomDAO.updateRoomStatus(result.getRoomId(), "Disponible");
+                        } else {
+                            roomDAO.updateRoomStatus(result.getRoomId(), "Occupée");
+                        }
+                    }
+
+                    loadReservations(); // Rafraîchir
+
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Erreur");
+                    alert.setHeaderText("Chambre indisponible");
+                    alert.setContentText("Cette chambre est occupée sur cette période.");
+                    alert.showAndWait();
+                }
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 }
