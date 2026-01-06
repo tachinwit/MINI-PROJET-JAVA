@@ -58,7 +58,6 @@ public class DashboardController {
         loadRecentReservations();
     }
 
-    // --- CORRECTION GRAPHIQUE (Historique Complet) ---
     private void setupRevenueChart() {
         if (revenueChart == null) return;
 
@@ -101,7 +100,6 @@ public class DashboardController {
         }
     }
 
-    // --- RESTE DU CODE (Réservations, Navigation...) ---
 
     private void loadRecentReservations() {
         ReservationDAO reservationDAO = new ReservationDAO();

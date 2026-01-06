@@ -42,7 +42,7 @@
             <HBox alignment="CENTER_LEFT">
                 <Label text="Liste des Employés" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -primary-dark;"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button text="+ Nouvel Employé" onAction="#handleAddUser" styleClass="btn-primary" style="-fx-font-size: 11px;"/>
+                <Button text="+ Nouvel Employé" fx:id="addUserBtn" onAction="#handleAddUser" styleClass="btn-primary" style="-fx-font-size: 11px;"/>
             </HBox>
 
             <TableView fx:id="employesTable" VBox.vgrow="ALWAYS">

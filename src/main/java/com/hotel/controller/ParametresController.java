@@ -55,15 +55,31 @@ public class ParametresController {
 
     private void checkPermissions() {
         String currentRole = "Guest";
+
+        // Récupération du rôle via la Session
         if (UserSession.getInstance() != null && UserSession.getInstance().getUser() != null) {
             currentRole = UserSession.getInstance().getRole();
         }
 
+        // Si l'utilisateur N'EST PAS Admin
         if (!"Admin".equalsIgnoreCase(currentRole)) {
-            // Masquer les éléments pour les non-admins
-            if (configSection != null) { configSection.setVisible(false); configSection.setManaged(false); }
-            if (addUserBtn != null) { addUserBtn.setVisible(false); addUserBtn.setManaged(false); }
-            if (actionsColumn != null) { actionsColumn.setVisible(false); }
+
+            // 1. On cache la section Configuration (comme avant)
+            if (configSection != null) {
+                configSection.setVisible(false);
+                configSection.setManaged(false);
+            }
+
+            // 2. AJOUT : On cache le bouton "Nouvel Employé"
+            if (addUserBtn != null) {
+                addUserBtn.setVisible(false);
+                addUserBtn.setManaged(false);
+            }
+
+            // 3. On cache la colonne "Actions" (Modifier/Supprimer)
+            if (actionsColumn != null) {
+                actionsColumn.setVisible(false);
+            }
         }
     }
 

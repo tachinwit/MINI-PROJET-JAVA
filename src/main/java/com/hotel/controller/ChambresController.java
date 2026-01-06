@@ -85,7 +85,7 @@ public class ChambresController {
     private void setupActionsColumn() {
         actionsColumn.setCellFactory(param -> new TableCell<>() {
             // Création des boutons
-            private final Button editBtn = new Button("Éditer");
+            private final Button editBtn = new Button("Modifier");
             private final Button deleteBtn = new Button("Supprimer");
 
             // HBox avec espacement de 10px pour "étaler" les boutons comme sur ta capture

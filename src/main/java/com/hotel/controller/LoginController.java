@@ -27,7 +27,7 @@ public class LoginController {
     private void handleLogin(ActionEvent event) {
         String email = emailField.getText();
         String password = passwordField.getText();
-
+        //* Vérification des champs.
         if (email.isEmpty() || password.isEmpty()) {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Veuillez remplir tous les champs.");
             return;
@@ -37,7 +37,7 @@ public class LoginController {
         User user = userDAO.login(email, password);
 
         if (user != null) {
-            // 2. CORRECTION : On enregistre la session correctement
+            // 2. On enregistre la session correctement
             UserSession.getInstance().setUser(user);
 
             // 3. Redirection vers le Dashboard

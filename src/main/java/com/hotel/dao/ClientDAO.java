@@ -47,8 +47,7 @@ public class ClientDAO {
             pstmt.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
-        }
+            }
     }
 
     // Modifier un client existant

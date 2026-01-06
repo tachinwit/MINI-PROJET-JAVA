@@ -345,7 +345,7 @@
 
 /* 2. Zone Formulaire (Droite) */
 .login-sidebar {
-    -fx-background-color: #1e2532; /* Même bleu que vos cartes, mais en plein écran */
+    -fx-background-color: rgba(17, 24, 39, 0.92); /* Même bleu que vos cartes, mais en plein écran */
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 50, 0, -10, 0); /* Ombre portée vers la gauche */
     -fx-padding: 40;
 }

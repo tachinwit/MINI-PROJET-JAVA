@@ -7,12 +7,12 @@ import java.util.Map;
 
 public class DashboardDAO {
 
-    // --- MODIFICATION : Récupère les revenus mois par mois sur les 12 derniers mois ---
-    public Map<String, Double> getLast12MonthsRevenue() {
-        Map<String, Double> data = new LinkedHashMap<>(); // LinkedHashMap garde l'ordre d'insertion
 
-        // Cette requête formate la date en "MM/YY" (ex: 01/25) pour l'affichage
-        // et trie par année-mois pour que l'ordre chronologique soit respecté.
+    public Map<String, Double> getLast12MonthsRevenue() {
+        Map<String, Double> data = new LinkedHashMap<>(); // garder l'ordre d'insertion
+
+        // formater la date en "MM/YY"
+        // trie par année-mois
         String sql = "SELECT TO_CHAR(date_paiement, 'MM/YY') as etiquette, " +
                 "       TO_CHAR(date_paiement, 'YYYY-MM') as tri, " +
                 "       SUM(montant) as total " +
